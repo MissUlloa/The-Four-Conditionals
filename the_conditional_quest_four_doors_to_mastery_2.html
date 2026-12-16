@@ -1,0 +1,2901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Conditional Quest: Four Doors to Mastery</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans for clean, friendly A2+ readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Nunito', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            door0: { light: '#ECFDF5', DEFAULT: '#059669', dark: '#065F46', border: '#6EE7B7' },
+            door1: { light: '#EFF6FF', DEFAULT: '#2563EB', dark: '#1E40AF', border: '#93C5FD' },
+            door2: { light: '#F5F3FF', DEFAULT: '#7C3AED', dark: '#5B21B6', border: '#C4B5FD' },
+            door3: { light: '#FFFBEB', DEFAULT: '#D97706', dark: '#92400E', border: '#FCD34D' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #F8FAFC 0%, #EEF2FF 50%, #F0FDF4 100%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Clause color coding for pedagogical clarity */
+    .clause-if {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      border-bottom: 2px solid #93C5FD;
+    }
+    .clause-main {
+      background-color: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      border-bottom: 2px solid #FCD34D;
+    }
+
+    /* Smooth animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom 3D-like tactile game buttons */
+    .btn-game {
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.15);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.15);
+    }
+
+    /* Door Hover Effects */
+    .door-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .door-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      #certificate-area { box-shadow: none !important; border: 4px solid #1E293B !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+  <!-- TOP NAVIGATION & GAMIFICATION HUD -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home button -->
+      <button onclick="navigateTo('hub')" class="flex items-center gap-2.5 text-left group focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded-xl p-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg text-slate-900 block leading-tight">The Conditional Quest</span>
+          <span class="text-xs font-semibold text-indigo-600 tracking-wide uppercase">Four Doors to Mastery • CEFR A2+</span>
+        </div>
+      </button>
+
+      <!-- Progress Bar & Stats -->
+      <div class="flex items-center gap-3 sm:gap-5 flex-1 max-w-md justify-end">
+        <div class="hidden md:flex flex-col flex-1">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+            <span>Quest Progress</span>
+            <span id="hud-progress-text">0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+            <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 via-indigo-500 to-purple-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Points Counter -->
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl shadow-xs" title="Your Quest Points">
+          <span class="text-lg">⭐</span>
+          <span id="hud-points" class="font-display font-extrabold text-amber-800 text-base">0</span>
+          <span class="text-xs font-bold text-amber-700 hidden sm:inline">PTS</span>
+        </div>
+
+        <!-- Grammar Guide Drawer Trigger -->
+        <button onclick="toggleGrammarModal(true)" class="btn-game flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm px-3.5 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Grammar Guide</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage Breadcrumb Strip -->
+    <div class="bg-slate-50 border-t border-slate-200/80 px-4 py-2 overflow-x-auto">
+      <div class="max-w-6xl mx-auto flex items-center justify-between sm:justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold whitespace-nowrap">
+        <button onclick="navigateTo('hub')" id="nav-hub" class="px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+          <span>🏰</span> Quest Map
+        </button>
+        <span class="text-slate-300">→</span>
+        <button onclick="navigateTo('stage1')" id="nav-stage1" class="px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+          <span>🔑</span> Stage 1: Remember
+        </button>
+        <span class="text-slate-300">→</span>
+        <button onclick="navigateTo('stage2')" id="nav-stage2" class="px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+          <span>🧭</span> Stage 2: Understand
+        </button>
+        <span class="text-slate-300">→</span>
+        <button onclick="navigateTo('stage3')" id="nav-stage3" class="px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+          <span>🛠️</span> Stage 3: Apply
+        </button>
+        <span class="text-slate-300">→</span>
+        <button onclick="navigateTo('final')" id="nav-final" class="px-3 py-1 rounded-lg transition-colors flex items-center gap-1.5">
+          <span>🏆</span> Final Challenge
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main id="app-container" class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Dynamic Screen Content Rendered Here -->
+  </main>
+
+  <!-- PERSISTENT GRAMMAR REFERENCE MODAL -->
+  <div id="grammar-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="grammar-modal-title">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-pop">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">📖</span>
+          <div>
+            <h2 id="grammar-modal-title" class="font-display font-extrabold text-xl">Conditional Grammar Reference</h2>
+            <p class="text-indigo-100 text-xs sm:text-sm">Review forms, meanings, and golden rules anytime!</p>
+          </div>
+        </div>
+        <button onclick="toggleGrammarModal(false)" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-white" aria-label="Close Grammar Guide">✕</button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-5 sm:p-6 max-h-[80vh] overflow-y-auto space-y-6">
+        <!-- Clause Color Legend -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="text-sm font-semibold text-slate-700">
+            Every conditional sentence has two parts (clauses):
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+            <span class="clause-if">IF Clause = The Condition</span>
+            <span class="clause-main">MAIN Clause = The Result</span>
+          </div>
+        </div>
+
+        <!-- 4 Conditionals Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Door 0 -->
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-extrabold text-emerald-900 text-lg">🚪 Door 0: Zero Conditional</span>
+              <span class="text-xs font-bold bg-emerald-200 text-emerald-900 px-2.5 py-0.5 rounded-full">Facts & Habits</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Use:</strong> General truths, scientific facts, and things that are always true.</p>
+            <div class="bg-white rounded-xl p-2.5 border border-emerald-200 text-xs sm:text-sm mb-2">
+              <strong>Form:</strong> <span class="clause-if">If + Present Simple</span> , <span class="clause-main">Present Simple</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Example:</strong> <span class="clause-if">If you heat ice</span>, <span class="clause-main">it melts</span>.</p>
+          </div>
+
+          <!-- Door 1 -->
+          <div class="rounded-2xl border-2 border-blue-200 bg-blue-50/60 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-extrabold text-blue-900 text-lg">🚪 Door 1: First Conditional</span>
+              <span class="text-xs font-bold bg-blue-200 text-blue-900 px-2.5 py-0.5 rounded-full">Real Future</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Use:</strong> Real or possible future situations and their likely results.</p>
+            <div class="bg-white rounded-xl p-2.5 border border-blue-200 text-xs sm:text-sm mb-2">
+              <strong>Form:</strong> <span class="clause-if">If + Present Simple</span> , <span class="clause-main">will + base verb</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Example:</strong> <span class="clause-if">If it rains tomorrow</span>, <span class="clause-main">I will stay home</span>.</p>
+          </div>
+
+          <!-- Door 2 -->
+          <div class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-extrabold text-purple-900 text-lg">🚪 Door 2: Second Conditional</span>
+              <span class="text-xs font-bold bg-purple-200 text-purple-900 px-2.5 py-0.5 rounded-full">Imaginary Now/Future</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Use:</strong> Imaginary, unreal, or unlikely situations in the <strong>present or future</strong> (NOT past time!).</p>
+            <div class="bg-white rounded-xl p-2.5 border border-purple-200 text-xs sm:text-sm mb-2">
+              <strong>Form:</strong> <span class="clause-if">If + Past Simple</span> , <span class="clause-main">would + base verb</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Example:</strong> <span class="clause-if">If I had more money</span>, <span class="clause-main">I would travel</span>.</p>
+          </div>
+
+          <!-- Door 3 -->
+          <div class="rounded-2xl border-2 border-amber-200 bg-amber-50/60 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-extrabold text-amber-900 text-lg">🚪 Door 3: Third Conditional</span>
+              <span class="text-xs font-bold bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Imaginary Past</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 mb-2"><strong>Use:</strong> Imaginary alternatives to <strong>past situations</strong> and regrets (we cannot change the past).</p>
+            <div class="bg-white rounded-xl p-2.5 border border-amber-200 text-xs sm:text-sm mb-2">
+              <strong>Form:</strong> <span class="clause-if">If + Past Perfect</span> , <span class="clause-main">would have + past participle</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800"><strong>Example:</strong> <span class="clause-if">If I had studied</span>, <span class="clause-main">I would have passed the exam</span>.</p>
+          </div>
+        </div>
+
+        <!-- 3 Golden Rules -->
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-display font-extrabold text-indigo-950 text-base flex items-center gap-2">
+            <span>💡</span> 3 Golden Rules to Remember
+          </h3>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-5">
+            <li>
+              <strong>Clause Order & Commas:</strong> The <span class="clause-if">IF clause</span> can come first or second. Use a comma (<strong>,</strong>) only when the IF clause comes first.<br>
+              <span class="text-slate-600 italic">✔ If it rains, I will stay home. &nbsp;|&nbsp; ✔ I will stay home if it rains. (No comma!)</span>
+            </li>
+            <li>
+              <strong>No "will" or "would" in the IF clause:</strong> Never put <em>will</em> or <em>would</em> right after <em>if</em> in standard conditionals.<br>
+              <span class="text-rose-600 line-through">✘ If I will see him...</span> → <span class="text-emerald-700 font-semibold">✔ If I see him...</span>
+            </li>
+            <li>
+              <strong>"Were" in Second Conditional:</strong> In formal/standard English, we often use <em>were</em> instead of <em>was</em> for all subjects (e.g., <em>If I were rich...</em>).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+        <button onclick="toggleGrammarModal(false)" class="btn-game bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-2 rounded-xl">
+          Got it! Back to Quest
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION FOR ENCOURAGING FEEDBACK -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 animate-pop no-print">
+    <span id="toast-icon" class="text-2xl">🎉</span>
+    <p id="toast-msg" class="text-sm font-semibold"></p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM DATA & PEDAGOGICAL CONTENT (A2+ CEFR ALIGNED)
+    // =========================================================================
+
+    const DOORS_INFO = [
+      {
+        id: 'zero',
+        num: 0,
+        name: 'Zero Conditional',
+        title: 'Door 0: The World of Facts',
+        icon: '🔬',
+        color: 'emerald',
+        form: 'If + Present Simple, Present Simple',
+        use: 'General truths, scientific facts, and habits that always happen.',
+        exampleIf: 'If you heat ice',
+        exampleMain: 'it melts.'
+      },
+      {
+        id: 'first',
+        num: 1,
+        name: 'First Conditional',
+        title: 'Door 1: The World of Possibilities',
+        icon: '🌤️',
+        color: 'blue',
+        form: 'If + Present Simple, will + base verb',
+        use: 'Real or possible future situations and their likely results.',
+        exampleIf: 'If it rains tomorrow',
+        exampleMain: 'I will stay home.'
+      },
+      {
+        id: 'second',
+        num: 2,
+        name: 'Second Conditional',
+        title: 'Door 2: The World of Imagination',
+        icon: '🦄',
+        color: 'purple',
+        form: 'If + Past Simple, would + base verb',
+        use: 'Imaginary or unlikely situations in the present or future (not past!).',
+        exampleIf: 'If I had more money',
+        exampleMain: 'I would travel.'
+      },
+      {
+        id: 'third',
+        num: 3,
+        name: 'Third Conditional',
+        title: 'Door 3: The World of Regrets & Alternative Pasts',
+        icon: '⏳',
+        color: 'amber',
+        form: 'If + Past Perfect, would have + past participle',
+        use: 'Imaginary past situations and their different possible results.',
+        exampleIf: 'If I had studied',
+        exampleMain: 'I would have passed the exam.'
+      }
+    ];
+
+    // STAGE 1: REMEMBER (Recognition & Recall)
+    const STAGE1_DATA = {
+      // Activity A: Match the Formula (4 items)
+      activityA: [
+        {
+          id: 's1a_1',
+          prompt: 'Door 0: Zero Conditional (General facts & truths)',
+          options: [
+            'If + Present Simple → Present Simple',
+            'If + Present Simple → will + base verb',
+            'If + Past Simple → would + base verb',
+            'If + Past Perfect → would have + past participle'
+          ],
+          correct: 0,
+          hint: 'Facts happen in the present! Both clauses use the Present Simple.'
+        },
+        {
+          id: 's1a_2',
+          prompt: 'Door 1: First Conditional (Real future possibilities)',
+          options: [
+            'If + Present Simple → Present Simple',
+            'If + Present Simple → will + base verb',
+            'If + Past Simple → would + base verb',
+            'If + Past Perfect → would have + past participle'
+          ],
+          correct: 1,
+          hint: 'For a possible future result, use Present Simple after "if" and "will + base verb" in the main clause.'
+        },
+        {
+          id: 's1a_3',
+          prompt: 'Door 2: Second Conditional (Imaginary present/future)',
+          options: [
+            'If + Present Simple → Present Simple',
+            'If + Present Simple → will + base verb',
+            'If + Past Simple → would + base verb',
+            'If + Past Perfect → would have + past participle'
+          ],
+          correct: 2,
+          hint: 'To show something is imaginary right now, step back to Past Simple after "if" and use "would + base verb".'
+        },
+        {
+          id: 's1a_4',
+          prompt: 'Door 3: Third Conditional (Imaginary past situations)',
+          options: [
+            'If + Present Simple → Present Simple',
+            'If + Present Simple → will + base verb',
+            'If + Past Simple → would + base verb',
+            'If + Past Perfect → would have + past participle'
+          ],
+          correct: 3,
+          hint: 'For an unreal past situation, use Past Perfect (had + past participle) and "would have + past participle".'
+        }
+      ],
+
+      // Activity B: Name That Conditional (5 items)
+      activityB: [
+        {
+          id: 's1b_1',
+          ifClause: "If you don't water plants,",
+          mainClause: "they die.",
+          ifFirst: true,
+          correct: 'Zero Conditional',
+          explanation: 'Both verbs ("don\'t water" and "die") are in the Present Simple. This is a general biological fact!'
+        },
+        {
+          id: 's1b_2',
+          ifClause: "If I finish early,",
+          mainClause: "I will call you.",
+          ifFirst: true,
+          correct: 'First Conditional',
+          explanation: 'Present Simple ("finish") + "will call" shows a real plan for the near future.'
+        },
+        {
+          id: 's1b_3',
+          ifClause: "If I were rich,",
+          mainClause: "I would buy a house.",
+          ifFirst: true,
+          correct: 'Second Conditional',
+          explanation: 'Past Simple ("were") + "would buy" expresses an imaginary wish about the present.'
+        },
+        {
+          id: 's1b_4',
+          ifClause: "If she had left earlier,",
+          mainClause: "she would have caught the bus.",
+          ifFirst: true,
+          correct: 'Third Conditional',
+          explanation: 'Past Perfect ("had left") + "would have caught" imagines a different past result.'
+        },
+        {
+          id: 's1b_5',
+          mainClause: "You will get tired",
+          ifClause: "if you don't sleep enough.",
+          ifFirst: false,
+          correct: 'First Conditional',
+          explanation: 'Notice the IF clause is at the end! "will get" + Present Simple ("don\'t sleep") = First Conditional.'
+        }
+      ],
+
+      // Activity C: Find the Missing Word (5 items)
+      activityC: [
+        {
+          id: 's1c_1',
+          door: 'Zero Conditional (Fact)',
+          sentenceBefore: 'If water',
+          sentenceAfter: 'to 100°C, it boils.',
+          options: ['heats', 'is heated', 'will heat', 'heated'],
+          correct: 'is heated',
+          explanation: 'Zero Conditional uses Present Simple in both clauses to describe a scientific truth.'
+        },
+        {
+          id: 's1c_2',
+          door: 'First Conditional (Future Possibility)',
+          sentenceBefore: 'If I see Peter, I',
+          sentenceAfter: 'tell him.',
+          options: ['would', 'will', 'had', 'am'],
+          correct: 'will',
+          explanation: 'In the First Conditional, the main clause uses "will + base verb" (will tell).'
+        },
+        {
+          id: 's1c_3',
+          door: 'Second Conditional (Imaginary Present)',
+          sentenceBefore: 'If I had a car, I',
+          sentenceAfter: 'drive to work.',
+          options: ['will', 'would', 'would have', 'can'],
+          correct: 'would',
+          explanation: '"If I had" (Past Simple) pairs with "would + base verb" (would drive) in the Second Conditional.'
+        },
+        {
+          id: 's1c_4',
+          door: 'Third Conditional (Imaginary Past)',
+          sentenceBefore: 'If they had invited me, I',
+          sentenceAfter: 'have gone.',
+          options: ['will', 'had', 'would', 'was'],
+          correct: 'would',
+          explanation: 'The Third Conditional main clause structure is "would + have + past participle" (would have gone).'
+        },
+        {
+          id: 's1c_5',
+          door: 'Second Conditional (Golden Rule Check!)',
+          sentenceBefore: 'If I',
+          sentenceAfter: 'more time, I would learn Japanese.',
+          options: ['would have', 'will have', 'had', 'have had'],
+          correct: 'had',
+          explanation: 'Remember our Golden Rule: Never put "would" inside the IF clause! Use Past Simple ("had").'
+        }
+      ]
+    };
+
+    // STAGE 2: UNDERSTAND (Meaning, Time Reference & Classification)
+    const STAGE2_DATA = {
+      // Activity A: What Does It Mean? (5 situations)
+      activityA: [
+        {
+          id: 's2a_1',
+          contextIcon: '🎨',
+          situation: 'A scientific fact: You mix red paint and blue paint. You always get purple.',
+          options: [
+            { label: 'Zero Conditional (General Fact)', value: 'Zero' },
+            { label: 'First Conditional (Future Possibility)', value: 'First' },
+            { label: 'Second Conditional (Imaginary Present)', value: 'Second' },
+            { label: 'Third Conditional (Imaginary Past)', value: 'Third' }
+          ],
+          correct: 'Zero',
+          explanation: 'Mixing red and blue ALWAYS makes purple. For scientific facts and rules, we use the Zero Conditional ("If you mix red and blue, you get purple").'
+        },
+        {
+          id: 's2a_2',
+          contextIcon: '🌧️',
+          situation: 'A possible future situation: Look at those dark clouds! It may rain tomorrow, so you might stay home.',
+          options: [
+            { label: 'Zero Conditional (General Fact)', value: 'Zero' },
+            { label: 'First Conditional (Future Possibility)', value: 'First' },
+            { label: 'Second Conditional (Imaginary Present)', value: 'Second' },
+            { label: 'Third Conditional (Imaginary Past)', value: 'Third' }
+          ],
+          correct: 'First',
+          explanation: 'Rain tomorrow is a real possibility in the future. We use the First Conditional ("If it rains tomorrow, I will stay home").'
+        },
+        {
+          id: 's2a_3',
+          contextIcon: '🏖️',
+          situation: 'An imaginary situation right now: You live in a big city far from the ocean, but you daydream about swimming every morning.',
+          options: [
+            { label: 'Zero Conditional (General Fact)', value: 'Zero' },
+            { label: 'First Conditional (Future Possibility)', value: 'First' },
+            { label: 'Second Conditional (Imaginary Present)', value: 'Second' },
+            { label: 'Third Conditional (Imaginary Past)', value: 'Third' }
+          ],
+          correct: 'Second',
+          explanation: 'You do NOT live near the beach right now—it is an imaginary present situation. Use the Second Conditional ("If I lived near the beach, I would swim every morning").'
+        },
+        {
+          id: 's2a_4',
+          contextIcon: '⏰',
+          situation: 'A past regret: Yesterday your alarm didn\'t ring. You woke up late and missed the school bus.',
+          options: [
+            { label: 'Zero Conditional (General Fact)', value: 'Zero' },
+            { label: 'First Conditional (Future Possibility)', value: 'First' },
+            { label: 'Second Conditional (Imaginary Present)', value: 'Second' },
+            { label: 'Third Conditional (Imaginary Past)', value: 'Third' }
+          ],
+          correct: 'Third',
+          explanation: 'Yesterday is finished and cannot be changed. To imagine a different past result, use the Third Conditional ("If I had woken up early, I wouldn\'t have missed the bus").'
+        },
+        {
+          id: 's2a_5',
+          contextIcon: '📱',
+          situation: 'A technology habit: Whenever my phone battery reaches 0%, the screen turns off automatically.',
+          options: [
+            { label: 'Zero Conditional (General Fact)', value: 'Zero' },
+            { label: 'First Conditional (Future Possibility)', value: 'First' },
+            { label: 'Second Conditional (Imaginary Present)', value: 'Second' },
+            { label: 'Third Conditional (Imaginary Past)', value: 'Third' }
+          ],
+          correct: 'Zero',
+          explanation: 'This happens every single time—it is a rule of how phones work. Use the Zero Conditional ("If my battery reaches 0%, the screen turns off").'
+        }
+      ],
+
+      // Activity B: Match the Two Halves (5 pairs)
+      activityB: [
+        {
+          id: 'pair0',
+          door: 'Zero Conditional',
+          ifHalf: 'If you press the power button,',
+          mainHalf: 'the computer starts.',
+          explanation: 'Fact / machine rule: Present Simple ("press") + Present Simple ("starts").'
+        },
+        {
+          id: 'pair1',
+          door: 'First Conditional',
+          ifHalf: 'If we leave at 7:00 PM,',
+          mainHalf: 'we will arrive before the movie begins.',
+          explanation: 'Real future plan: Present Simple ("leave") + "will arrive".'
+        },
+        {
+          id: 'pair2',
+          door: 'Second Conditional',
+          ifHalf: 'If I spoke five languages,',
+          mainHalf: 'I would work as an international tour guide.',
+          explanation: 'Imaginary present ability: Past Simple ("spoke") + "would work".'
+        },
+        {
+          id: 'pair3',
+          door: 'Third Conditional',
+          ifHalf: 'If Maria had saved her money,',
+          mainHalf: 'she would have bought those concert tickets.',
+          explanation: 'Imaginary past result: Past Perfect ("had saved") + "would have bought".'
+        },
+        {
+          id: 'pair4',
+          door: 'First Conditional',
+          ifHalf: 'If you forget your umbrella today,',
+          mainHalf: 'you will get soaked in the rain!',
+          explanation: 'Likely future warning: Present Simple ("forget") + "will get".'
+        }
+      ],
+
+      // Activity C: Conditional Detective (5 cases - 2-part analysis: Type + Meaning/Clue)
+      activityC: [
+        {
+          id: 's2c_1',
+          sentenceIf: 'If I were an astronaut,',
+          sentenceMain: 'I would visit Mars.',
+          ifFirst: true,
+          q1: 'Which conditional is this?',
+          q1Options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+          q1Correct: 'Second Conditional',
+          q2: 'What is the time & meaning, and which words prove it?',
+          q2Options: [
+            'Imaginary present/future — shown by "were" + "would visit"',
+            'Real past event — shown by "were" + "would visit"',
+            'General scientific fact — shown by "If I were"',
+            'Possible plan for tomorrow — shown by "would visit"'
+          ],
+          q2Correct: 'Imaginary present/future — shown by "were" + "would visit"',
+          explanation: 'Even though "were" looks like a past verb, in the Second Conditional it shows an imaginary situation now or in the future!'
+        },
+        {
+          id: 's2c_2',
+          sentenceIf: 'If they had checked the map,',
+          sentenceMain: 'they wouldn\'t have gotten lost.',
+          ifFirst: true,
+          q1: 'Which conditional is this?',
+          q1Options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+          q1Correct: 'Third Conditional',
+          q2: 'What is the time & meaning, and which words prove it?',
+          q2Options: [
+            'An imaginary past alternative — shown by "had checked" + "wouldn\'t have gotten"',
+            'A real future warning — shown by "had checked"',
+            'An everyday habit — shown by "wouldn\'t have gotten"',
+            'An unlikely wish for tomorrow — shown by "checked"'
+          ],
+          q2Correct: 'An imaginary past alternative — shown by "had checked" + "wouldn\'t have gotten"',
+          explanation: 'They DID get lost in the past because they didn\'t check the map. "Had + past participle" + "wouldn\'t have + past participle" = Third Conditional.'
+        },
+        {
+          id: 's2c_3',
+          sentenceMain: 'Plants grow faster',
+          sentenceIf: 'if they get enough sunlight.',
+          ifFirst: false,
+          q1: 'Which conditional is this?',
+          q1Options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+          q1Correct: 'Zero Conditional',
+          q2: 'What is the time & meaning, and which words prove it?',
+          q2Options: [
+            'A general truth in nature — shown by Present Simple ("grow" & "get")',
+            'An imaginary wish — shown by "get"',
+            'A single future event — shown by "grow faster"',
+            'A past regret — shown by "enough sunlight"'
+          ],
+          q2Correct: 'A general truth in nature — shown by Present Simple ("grow" & "get")',
+          explanation: 'Notice the IF clause is at the end (no comma needed!). Both verbs are in the Present Simple because this is always true.'
+        },
+        {
+          id: 's2c_4',
+          sentenceIf: 'If the train is late,',
+          sentenceMain: 'we will take a taxi.',
+          ifFirst: true,
+          q1: 'Which conditional is this?',
+          q1Options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+          q1Correct: 'First Conditional',
+          q2: 'What is the time & meaning, and which words prove it?',
+          q2Options: [
+            'A real future possibility — shown by Present Simple ("is") + "will take"',
+            'An impossible daydream — shown by "will take"',
+            'A scientific law — shown by "is late"',
+            'An alternative past — shown by "the train is late"'
+          ],
+          q2Correct: 'A real future possibility — shown by Present Simple ("is") + "will take"',
+          explanation: 'The train might actually be late today. Present Simple in the IF clause + "will + base verb" in the main clause signals a real future plan.'
+        },
+        {
+          id: 's2c_5',
+          sentenceMain: 'I would buy that jacket',
+          sentenceIf: 'if it weren\'t so expensive.',
+          ifFirst: false,
+          q1: 'Which conditional is this?',
+          q1Options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+          q1Correct: 'Second Conditional',
+          q2: 'What is the time & meaning, and which words prove it?',
+          q2Options: [
+            'An unlikely present situation — shown by "would buy" + "weren\'t"',
+            'A past action — shown by "weren\'t"',
+            'A certainty tomorrow — shown by "would buy"',
+            'A general rule — shown by "expensive"'
+          ],
+          q2Correct: 'An unlikely present situation — shown by "would buy" + "weren\'t"',
+          explanation: 'Right now in the shop, the jacket IS too expensive, so the speaker imagines buying it. "Would buy" + Past Simple ("weren\'t") = Second Conditional.'
+        }
+      ]
+    };
+
+    // STAGE 3: APPLY (Guided Completion -> Sentence Construction -> Open Production)
+    const STAGE3_DATA = {
+      // Activity A: Complete the Situation (5 guided items)
+      activityA: [
+        {
+          id: 's3a_1',
+          door: 'Zero Conditional (Habit)',
+          context: 'Talking about a regular food habit:',
+          promptBefore: 'Every time I eat too much chocolate,',
+          verbCue: '(feel sick)',
+          options: ['I feel sick.', 'I will feel sick.', 'I would feel sick.', 'I would have felt sick.'],
+          correct: 'I feel sick.',
+          explanation: '"Every time" tells us this is a regular habit/fact, so we use Zero Conditional: Present Simple ("I feel sick").'
+        },
+        {
+          id: 's3a_2',
+          door: 'First Conditional (Future Goal)',
+          context: 'Preparing for tomorrow\'s English quiz:',
+          promptBefore: 'If I study hard tonight,',
+          verbCue: '(pass the test)',
+          options: ['I pass the test.', 'I will pass the test.', 'I would pass the test.', 'I had passed the test.'],
+          correct: 'I will pass the test.',
+          explanation: 'This is a real future possibility! First Conditional uses "will + base verb" ("I will pass the test").'
+        },
+        {
+          id: 's3a_3',
+          door: 'Second Conditional (Imagination)',
+          context: 'Daydreaming about superpowers:',
+          promptBefore: 'If I could fly like a bird,',
+          verbCue: '(travel around the world)',
+          options: ['I travel around the world.', 'I will travel around the world.', 'I would travel around the world.', 'I would have traveled around the world.'],
+          correct: 'I would travel around the world.',
+          explanation: 'Humans cannot fly, so this is an imaginary present/future wish. Second Conditional uses "would + base verb" ("I would travel").'
+        },
+        {
+          id: 's3a_4',
+          door: 'Third Conditional (Past Regret)',
+          context: 'Yesterday it rained heavily and you forgot your umbrella:',
+          promptBefore: 'If I had taken an umbrella yesterday,',
+          verbCue: '(not get wet)',
+          options: ['I don\'t get wet.', 'I won\'t get wet.', 'I wouldn\'t get wet.', 'I wouldn\'t have gotten wet.'],
+          correct: 'I wouldn\'t have gotten wet.',
+          explanation: 'Yesterday is in the past. Third Conditional requires "wouldn\'t have + past participle" ("I wouldn\'t have gotten wet").'
+        },
+        {
+          id: 's3a_5',
+          door: 'Second Conditional (Advice)',
+          context: 'Giving friendly advice to a classmate:',
+          promptBefore: 'If I were you,',
+          verbCue: '(talk to the teacher)',
+          options: ['I will talk to the teacher.', 'I talk to the teacher.', 'I would talk to the teacher.', 'I would have talked to the teacher.'],
+          correct: 'I would talk to the teacher.',
+          explanation: '"If I were you, I would..." is a classic Second Conditional expression used to give advice!'
+        }
+      ],
+
+      // Activity B: Build Your Own Sentence (4 interactive tile builders supporting BOTH clause orders!)
+      activityB: [
+        {
+          id: 's3b_1',
+          door: 'Zero Conditional (Fact)',
+          situation: 'Explain what happens when you freeze water.',
+          tiles: ['If', 'you', 'freeze', 'water,', 'it', 'turns', 'into', 'ice.'],
+          // Accepts standard IF-first or MAIN-first variations
+          validSentences: [
+            'If you freeze water, it turns into ice.',
+            'It turns into ice if you freeze water.'
+          ],
+          altTilesHint: 'Tip: Start with "If you freeze water," and follow with "it turns into ice."'
+        },
+        {
+          id: 's3b_2',
+          door: 'First Conditional (Future Possibility)',
+          situation: 'Your friend is worried about the exam. Encourage them!',
+          tiles: ['If', 'you', 'study,', 'you', 'will', 'pass', 'the', 'exam.'],
+          validSentences: [
+            'If you study, you will pass the exam.',
+            'You will pass the exam if you study.'
+          ],
+          altTilesHint: 'Tip: Put "If you study," first, then "you will pass the exam."'
+        },
+        {
+          id: 's3b_3',
+          door: 'Second Conditional (Imagination)',
+          situation: 'Imagine having extra hours every day.',
+          tiles: ['If', 'I', 'had', 'more', 'free', 'time,', 'I', 'would', 'learn', 'Spanish.'],
+          validSentences: [
+            'If I had more free time, I would learn Spanish.',
+            'I would learn Spanish if I had more free time.'
+          ],
+          altTilesHint: 'Tip: Use Past Simple after If ("If I had more free time,") + would ("I would learn Spanish.").'
+        },
+        {
+          id: 's3b_4',
+          door: 'Third Conditional (Alternative Past)',
+          situation: 'Your brother missed his flight because he left home at 9:00 instead of 7:00.',
+          tiles: ['If', 'he', 'had', 'left', 'earlier,', 'he', 'would', 'have', 'arrived', 'on', 'time.'],
+          validSentences: [
+            'If he had left earlier, he would have arrived on time.',
+            'He would have arrived on time if he had left earlier.'
+          ],
+          altTilesHint: 'Tip: Use Past Perfect ("If he had left earlier,") + "he would have arrived on time."'
+        }
+      ],
+
+      // Activity C: Real-Life Mission Challenges (4 open-ended guided writing missions)
+      activityC: [
+        {
+          id: 's3c_1',
+          door: 'Zero Conditional',
+          badgeColor: 'emerald',
+          icon: '🧊',
+          question: 'What happens if you put water in the freezer?',
+          starter: 'If you put water in the freezer, ...',
+          wordBank: ['it freezes', 'it turns into ice', 'it becomes solid'],
+          modelAnswer: 'If you put water in the freezer, it freezes / turns into ice.',
+          // Rule check for custom validator
+          type: 'zero'
+        },
+        {
+          id: 's3c_2',
+          door: 'First Conditional',
+          badgeColor: 'blue',
+          icon: '🎉',
+          question: 'What will you do if you have free time this weekend?',
+          starter: 'If I have free time this weekend, I will ...',
+          wordBank: ['watch a movie', 'visit my friends', 'play video games', 'relax at home'],
+          modelAnswer: 'If I have free time this weekend, I will watch a movie with my friends.',
+          type: 'first'
+        },
+        {
+          id: 's3c_3',
+          door: 'Second Conditional',
+          badgeColor: 'purple',
+          icon: '💰',
+          question: 'What would you do if you won a million dollars?',
+          starter: 'If I won a million dollars, I would ...',
+          wordBank: ['travel around the world', 'buy a big house', 'help my family', 'save the money'],
+          modelAnswer: 'If I won a million dollars, I would travel around the world and help my family.',
+          type: 'second'
+        },
+        {
+          id: 's3c_4',
+          door: 'Third Conditional',
+          badgeColor: 'amber',
+          icon: '📚',
+          question: 'Imagine you had missed an important exam yesterday. What would you have done differently?',
+          starter: 'If I had missed an important exam, I would have ...',
+          wordBank: ['talked to my teacher', 'set two alarms', 'studied earlier', 'apologized immediately'],
+          modelAnswer: 'If I had missed an important exam, I would have talked to my teacher immediately.',
+          type: 'third'
+        }
+      ]
+    };
+
+    // FINAL CHALLENGE: 8 MIXED QUESTIONS (2 per Conditional, varied formats)
+    const FINAL_QUIZ_DATA = [
+      // Zero Conditional (2)
+      {
+        id: 'fq_1',
+        conditional: 'zero',
+        conditionalLabel: 'Zero Conditional',
+        format: 'Identify the Conditional',
+        prompt: 'Read the sentence: "If babies are hungry, they cry." Which conditional is this?',
+        options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+        correct: 'Zero Conditional',
+        explanation: 'This is a general truth about babies. Both clauses use the Present Simple ("are" and "cry").'
+      },
+      {
+        id: 'fq_2',
+        conditional: 'zero',
+        conditionalLabel: 'Zero Conditional',
+        format: 'Select the Correct Verb Form',
+        prompt: 'Complete this scientific fact: "If you ______ yellow and blue, you get green."',
+        options: ['mix', 'will mix', 'mixed', 'had mixed'],
+        correct: 'mix',
+        explanation: 'General truths use the Zero Conditional: If + Present Simple ("mix"), Present Simple ("get").'
+      },
+      // First Conditional (2)
+      {
+        id: 'fq_3',
+        conditional: 'first',
+        conditionalLabel: 'First Conditional',
+        format: 'Choose the Best Sentence for the Situation',
+        prompt: 'Situation: Your friend wants to go to the park, and the weather forecast says it might rain later.',
+        options: [
+          'If it rains later, we will stay inside.',
+          'If it rained later, we would stay inside.',
+          'If it had rained later, we would have stayed inside.',
+          'If it will rain later, we stay inside.'
+        ],
+        correct: 'If it rains later, we will stay inside.',
+        explanation: 'Rain later today is a real future possibility, so we use the First Conditional (If + Present Simple, will + base verb).'
+      },
+      {
+        id: 'fq_4',
+        conditional: 'first',
+        conditionalLabel: 'First Conditional',
+        format: 'Complete the Sentence',
+        prompt: 'She will miss her flight if she ______ hurry up!',
+        options: ["doesn't", "didn't", "won't", "hadn't"],
+        correct: "doesn't",
+        explanation: 'The IF clause is at the end here. In First Conditional, we use Present Simple ("doesn\'t") after "if"—never "won\'t"!'
+      },
+      // Second Conditional (2)
+      {
+        id: 'fq_5',
+        conditional: 'second',
+        conditionalLabel: 'Second Conditional',
+        format: 'Identify the Conditional',
+        prompt: 'Read the sentence: "If I lived on the Moon, I would jump super high!" Which conditional is this?',
+        options: ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'],
+        correct: 'Second Conditional',
+        explanation: 'Living on the Moon is an imaginary present/future situation. Past Simple ("lived") + "would jump" = Second Conditional.'
+      },
+      {
+        id: 'fq_6',
+        conditional: 'second',
+        conditionalLabel: 'Second Conditional',
+        format: 'Select the Correct Verb Form',
+        prompt: 'I don\'t have Alex\'s phone number. If I ______ his number, I would call him right now.',
+        options: ['knew', 'know', 'will know', 'had known'],
+        correct: 'knew',
+        explanation: 'This is an imaginary situation right now ("right now"). Second Conditional uses Past Simple ("knew") in the IF clause.'
+      },
+      // Third Conditional (2)
+      {
+        id: 'fq_7',
+        conditional: 'third',
+        conditionalLabel: 'Third Conditional',
+        format: 'Choose the Best Sentence for the Situation',
+        prompt: 'Situation: Last night, Tom forgot to charge his phone, so it died during his trip.',
+        options: [
+          'If Tom had charged his phone, it wouldn\'t have died.',
+          'If Tom charged his phone, it wouldn\'t die.',
+          'If Tom charges his phone, it won\'t die.',
+          'If Tom would have charged his phone, it didn\'t die.'
+        ],
+        correct: 'If Tom had charged his phone, it wouldn\'t have died.',
+        explanation: 'Last night is in the past. Third Conditional uses Past Perfect ("had charged") + "wouldn\'t have + past participle" ("wouldn\'t have died").'
+      },
+      {
+        id: 'fq_8',
+        conditional: 'third',
+        conditionalLabel: 'Third Conditional',
+        format: 'Complete the Sentence',
+        prompt: 'We ______ to the party last Saturday if we had known about it.',
+        options: ['would have gone', 'would go', 'will go', 'went'],
+        correct: 'would have gone',
+        explanation: '"Last Saturday" + "if we had known" signals the Third Conditional, so the main clause needs "would have gone".'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE MANAGEMENT
+    // =========================================================================
+    const ALIAS_OPTIONS = ['Adventurer', 'Trailblazer', 'Pioneer', 'Explorer', 'Pathfinder', 'Voyager'];
+
+    const state = {
+      view: 'hub', // 'hub' | 'stage1' | 'stage2' | 'stage3' | 'final'
+      playerFirstName: '',
+      playerLastName: '',
+      playerEmail: '',
+      playerAlias: 'Adventurer',
+      points: 0,
+      completedItems: new Set(), // Tracks unique question IDs scored once
+      attempts: {}, // Tracks attempt count per question ID: max 2 attempts (1st full pts, 2nd half pts, then locked)
+      optionOrders: {}, // Stores shuffled option orders per question ID so there is no fixed pattern
+      // Sub-tab tracking inside stages
+      stage1Tab: 'A',
+      stage2Tab: 'A',
+      stage3Tab: 'A',
+      // Interactive states
+      s1aAnswers: {},
+      s1bAnswers: {},
+      s1cAnswers: {},
+      s2aAnswers: {},
+      // Stage 2B Matching state
+      s2bSelectedIf: null,
+      s2bMatched: {}, // { pairId: true }
+      s2bWrongFlash: null,
+      // Stage 2C Detective state
+      s2cAnswers: {}, // { id: { q1: val, q2: val } }
+      // Stage 3A Completion state
+      s3aAnswers: {},
+      // Stage 3B Sentence Builder state
+      s3bBuilt: {
+        s3b_1: [],
+        s3b_2: [],
+        s3b_3: [],
+        s3b_4: []
+      },
+      s3bSolved: {},
+      // Stage 3C Writing Challenges state
+      s3cInputs: {
+        s3c_1: '',
+        s3c_2: '',
+        s3c_3: '',
+        s3c_4: ''
+      },
+      s3cFeedback: {},
+      // Final Challenge state
+      finalAnswers: {},
+      finalSubmitted: false
+    };
+
+    // Total gradable tasks across the quest for progress bar calculation:
+    // Stage 1: 4 + 5 + 5 = 14
+    // Stage 2: 5 + 5 + 5 = 15
+    // Stage 3: 5 + 4 + 4 = 13
+    // Final: 8
+    // Total = 50 tasks! (2% per task = clean 100%)
+    const TOTAL_TASKS = 50;
+
+    function getFullDisplayName() {
+      const full = `${state.playerFirstName} ${state.playerLastName}`.trim();
+      return full ? `${full} "${state.playerAlias}"` : state.playerAlias;
+    }
+
+    // Fisher-Yates shuffle returning a new randomized copy
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Returns a stable, randomized order of items/indices per key for the session
+    function getShuffledOrder(key, items) {
+      if (!state.optionOrders[key]) {
+        state.optionOrders[key] = shuffleArray(items);
+      }
+      return state.optionOrders[key];
+    }
+
+    // Tracks attempt count (max 2 attempts) and awards full points on attempt 1, half points on attempt 2
+    function recordAttempt(taskId, isCorrect, fullPts = 10, baseMsg = '') {
+      const prev = state.attempts[taskId] || 0;
+      if (prev >= 2) return { locked: true, attempts: prev, earned: 0 };
+
+      const currentAttempt = prev + 1;
+      state.attempts[taskId] = currentAttempt;
+
+      if (isCorrect) {
+        const earned = currentAttempt === 1 ? fullPts : Math.ceil(fullPts / 2);
+        awardPoints(taskId, earned, currentAttempt === 1 ? `${baseMsg} (+${earned} PTS)` : `Correct on retry! (+${earned} PTS — 50% penalty applied)`);
+        return { locked: true, attempts: currentAttempt, earned };
+      } else {
+        if (currentAttempt >= 2) {
+          state.completedItems.add(taskId);
+          updateHUD();
+        }
+        return { locked: currentAttempt >= 2, attempts: currentAttempt, earned: 0 };
+      }
+    }
+
+    function awardPoints(taskId, pts = 10, message = null) {
+      if (!state.completedItems.has(taskId)) {
+        state.completedItems.add(taskId);
+        state.points += pts;
+        updateHUD();
+        if (message) {
+          showToast(message, '🌟');
+        }
+      }
+    }
+
+    function updateHUD() {
+      const pct = Math.min(100, Math.round((state.completedItems.size / TOTAL_TASKS) * 100));
+      document.getElementById('hud-points').textContent = state.points;
+      document.getElementById('hud-progress-text').textContent = `${pct}%`;
+      document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+
+      // Highlight active nav tab
+      ['hub', 'stage1', 'stage2', 'stage3', 'final'].forEach(v => {
+        const el = document.getElementById(`nav-${v}`);
+        if (!el) return;
+        if (state.view === v) {
+          el.className = 'px-3 py-1 rounded-lg bg-indigo-600 text-white shadow-xs transition-colors flex items-center gap-1.5';
+        } else {
+          el.className = 'px-3 py-1 rounded-lg text-slate-600 hover:bg-slate-200/70 transition-colors flex items-center gap-1.5';
+        }
+      });
+    }
+
+    let toastTimeout;
+    function showToast(msg, icon = '🎉') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function toggleGrammarModal(show) {
+      const modal = document.getElementById('grammar-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function navigateTo(view) {
+      state.view = view;
+      updateHUD();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isStage1Complete() {
+      return Object.keys(state.s1aAnswers).filter(k => state.s1aAnswers[k]?.correct).length === 4 &&
+             Object.keys(state.s1bAnswers).filter(k => state.s1bAnswers[k]?.correct).length === 5 &&
+             Object.keys(state.s1cAnswers).filter(k => state.s1cAnswers[k]?.correct).length === 5;
+    }
+
+    function isStage2Complete() {
+      return Object.keys(state.s2aAnswers).filter(k => state.s2aAnswers[k]?.correct).length === 5 &&
+             Object.keys(state.s2bMatched).length === 5 &&
+             Object.keys(state.s2cAnswers).filter(k => state.s2cAnswers[k]?.solved).length === 5;
+    }
+
+    function isStage3Complete() {
+      return Object.keys(state.s3aAnswers).filter(k => state.s3aAnswers[k]?.correct).length === 5 &&
+             Object.keys(state.s3bSolved).filter(k => state.s3bSolved[k]).length === 4 &&
+             Object.keys(state.s3cFeedback).filter(k => state.s3cFeedback[k]?.valid).length === 4;
+    }
+
+    // =========================================================================
+    // 3. RENDER VIEWS
+    // =========================================================================
+    function render() {
+      const container = document.getElementById('app-container');
+      switch (state.view) {
+        case 'hub':
+          container.innerHTML = renderHub();
+          break;
+        case 'stage1':
+          container.innerHTML = renderStage1();
+          break;
+        case 'stage2':
+          container.innerHTML = renderStage2();
+          break;
+        case 'stage3':
+          container.innerHTML = renderStage3();
+          break;
+        case 'final':
+          container.innerHTML = renderFinalChallenge();
+          break;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW: QUEST HUB (WELCOME & FOUR DOORS OVERVIEW)
+    // -------------------------------------------------------------------------
+    function renderHub() {
+      const s1Done = isStage1Complete();
+      const s2Done = isStage2Complete();
+      const s3Done = isStage3Complete();
+
+      return `
+        <div class="space-y-8 animate-pop">
+          <!-- Hero Welcome Banner -->
+          <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-slate-200/80 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-48 h-48 bg-indigo-100 rounded-full opacity-60 pointer-events-none"></div>
+            <div class="absolute -left-10 -bottom-12 w-40 h-40 bg-emerald-100 rounded-full opacity-60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                  <span>✨ Interactive Grammar Adventure</span> • <span>20–30 Mins</span>
+                </div>
+                <h1 class="font-display font-black text-3xl sm:text-4xl text-slate-900 leading-tight">
+                  Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">The Conditional Quest</span>!
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  Explore four magical doors—from everyday facts to wild dreams and alternative pasts. Complete three Bloom's Taxonomy stages to unlock your <strong>Conditional Master Certificate</strong>!
+                </p>
+
+                <!-- Optional Player Name Input for Certificate -->
+                <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                  <div class="flex flex-col gap-1">
+                    <label for="player-first-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">First Name</label>
+                    <input
+                      id="player-first-input"
+                      type="text"
+                      value="${escapeHtml(state.playerFirstName)}"
+                      oninput="state.playerFirstName = this.value"
+                      placeholder="First name..."
+                      class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="player-last-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Last Name</label>
+                    <input
+                      id="player-last-input"
+                      type="text"
+                      value="${escapeHtml(state.playerLastName)}"
+                      oninput="state.playerLastName = this.value"
+                      placeholder="Last name..."
+                      class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="player-email-input" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Email Address</label>
+                    <input
+                      id="player-email-input"
+                      type="email"
+                      value="${escapeHtml(state.playerEmail)}"
+                      oninput="state.playerEmail = this.value"
+                      placeholder="you@example.com"
+                      class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="player-alias-select" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Explorer Alias</label>
+                    <select
+                      id="player-alias-select"
+                      onchange="state.playerAlias = this.value"
+                      class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-indigo-50/50"
+                    >
+                      ${ALIAS_OPTIONS.map(alias => `<option value="${alias}" ${state.playerAlias === alias ? 'selected' : ''}>${alias}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
+                <button onclick="navigateTo('stage1')" class="btn-game bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-display font-extrabold text-base px-6 py-3.5 rounded-2xl flex items-center justify-center gap-2">
+                  <span>🚀 Start Stage 1: Remember</span>
+                </button>
+                <button onclick="toggleGrammarModal(true)" class="btn-game bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-display font-bold text-sm px-5 py-2.5 rounded-2xl flex items-center justify-center gap-2">
+                  <span>📖 Study the 4 Doors First</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- THE FOUR DOORS VISUAL WORLD -->
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 class="font-display font-extrabold text-2xl text-slate-900">The Four Doors of Conditionals</h2>
+                <p class="text-sm text-slate-600">Notice how <span class="clause-if">IF clauses</span> set the condition and <span class="clause-main">MAIN clauses</span> show the result.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${DOORS_INFO.map(door => {
+                const colorMap = {
+                  emerald: 'border-emerald-300 bg-gradient-to-b from-emerald-50 to-white text-emerald-950',
+                  blue: 'border-blue-300 bg-gradient-to-b from-blue-50 to-white text-blue-950',
+                  purple: 'border-purple-300 bg-gradient-to-b from-purple-50 to-white text-purple-950',
+                  amber: 'border-amber-300 bg-gradient-to-b from-amber-50 to-white text-amber-950'
+                };
+                const badgeMap = {
+                  emerald: 'bg-emerald-600 text-white',
+                  blue: 'bg-blue-600 text-white',
+                  purple: 'bg-purple-600 text-white',
+                  amber: 'bg-amber-600 text-white'
+                };
+                return `
+                  <div class="door-card rounded-3xl border-2 ${colorMap[door.color]} p-5 shadow-sm flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${badgeMap[door.color]}">Door ${door.num}</span>
+                        <span class="text-3xl animate-float">${door.icon}</span>
+                      </div>
+                      <h3 class="font-display font-extrabold text-lg leading-snug mb-1">${door.title.replace(`Door ${door.num}: `, '')}</h3>
+                      <p class="text-xs font-bold uppercase tracking-wide opacity-75 mb-3">${door.name}</p>
+                      <p class="text-xs sm:text-sm text-slate-700 mb-4 leading-relaxed">${door.use}</p>
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-3 border border-slate-200/80 space-y-2 text-xs">
+                      <div class="font-bold text-slate-500 uppercase tracking-wider text-[10px]">Formula</div>
+                      <div class="font-semibold text-slate-800">${door.form}</div>
+                      <div class="pt-1 border-t border-slate-100 leading-relaxed">
+                        <span class="clause-if">${door.exampleIf}</span>, <span class="clause-main">${door.exampleMain}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- BLOOM'S TAXONOMY QUEST STAGES -->
+          <section class="space-y-4">
+            <h2 class="font-display font-extrabold text-2xl text-slate-900">Your Quest Roadmap (Bloom's Taxonomy)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Stage 1 -->
+              <div class="bg-white rounded-3xl p-6 border-2 ${s1Done ? 'border-emerald-400' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800 px-3 py-1 rounded-full">Level 1 • Remember</span>
+                    ${s1Done ? '<span class="text-sm font-extrabold text-emerald-600">⭐ Stage Badge Earned!</span>' : '<span class="text-xs font-bold text-slate-400">3 Activities</span>'}
+                  </div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">🔑 Stage 1: Unlock the Four Doors</h3>
+                  <p class="text-sm text-slate-600">Recognize conditional formulas, name each conditional from examples, and spot missing verbs.</p>
+                </div>
+                <button onclick="navigateTo('stage1')" class="btn-game w-full py-3 rounded-xl font-display font-bold text-sm ${s1Done ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white hover:bg-slate-800'}">
+                  ${s1Done ? 'Review Stage 1 ✔' : 'Enter Stage 1 →'}
+                </button>
+              </div>
+
+              <!-- Stage 2 -->
+              <div class="bg-white rounded-3xl p-6 border-2 ${s2Done ? 'border-emerald-400' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Level 2 • Understand</span>
+                    ${s2Done ? '<span class="text-sm font-extrabold text-emerald-600">⭐ Stage Badge Earned!</span>' : '<span class="text-xs font-bold text-slate-400">3 Activities</span>'}
+                  </div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">🧭 Stage 2: Conditional Detective</h3>
+                  <p class="text-sm text-slate-600">Match real-life situations to meanings, connect IF & MAIN clauses, and analyze time clues.</p>
+                </div>
+                <button onclick="navigateTo('stage2')" class="btn-game w-full py-3 rounded-xl font-display font-bold text-sm ${s2Done ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white hover:bg-slate-800'}">
+                  ${s2Done ? 'Review Stage 2 ✔' : 'Enter Stage 2 →'}
+                </button>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="bg-white rounded-3xl p-6 border-2 ${s3Done ? 'border-emerald-400' : 'border-slate-200'} shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Level 3 • Apply</span>
+                    ${s3Done ? '<span class="text-sm font-extrabold text-emerald-600">⭐ Stage Badge Earned!</span>' : '<span class="text-xs font-bold text-slate-400">3 Activities</span>'}
+                  </div>
+                  <h3 class="font-display font-extrabold text-xl text-slate-900 mb-1">🛠️ Stage 3: Real-Life Missions</h3>
+                  <p class="text-sm text-slate-600">Complete everyday situations, build sentences with word tiles, and write your own conditional responses.</p>
+                </div>
+                <button onclick="navigateTo('stage3')" class="btn-game w-full py-3 rounded-xl font-display font-bold text-sm ${s3Done ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white hover:bg-slate-800'}">
+                  ${s3Done ? 'Review Stage 3 ✔' : 'Enter Stage 3 →'}
+                </button>
+              </div>
+
+              <!-- Final Challenge -->
+              <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-6 border-2 border-amber-300 shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-200 text-amber-900 px-3 py-1 rounded-full">Capstone Assessment</span>
+                    <span class="text-xs font-bold text-amber-800">8 Mixed Questions</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-xl text-amber-950 mb-1">🏆 Final Challenge: Conditional Master</h3>
+                  <p class="text-sm text-amber-900/80">Test your mastery across all four doors and receive your personalized CEFR diagnostic certificate!</p>
+                </div>
+                <button onclick="navigateTo('final')" class="btn-game w-full py-3 rounded-xl font-display font-bold text-sm bg-amber-500 hover:bg-amber-600 text-slate-950">
+                  Take the Final Challenge →
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW: STAGE 1 – REMEMBER
+    // -------------------------------------------------------------------------
+    function renderStage1() {
+      const tab = state.stage1Tab;
+      const doneA = Object.values(state.s1aAnswers).filter(x => x.correct).length;
+      const doneB = Object.values(state.s1bAnswers).filter(x => x.correct).length;
+      const doneC = Object.values(state.s1cAnswers).filter(x => x.correct).length;
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <!-- Stage Header -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800 px-3 py-1 rounded-full">Bloom's Level 1: Remember</span>
+              <span class="text-sm font-bold text-slate-500">Stage Progress: ${doneA + doneB + doneC} / 14</span>
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-900">🔑 Stage 1: Unlock the Four Doors</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              <strong>Mission:</strong> Open the four doors by recognizing the grammatical forms and basic meanings of Zero, First, Second, and Third Conditionals.
+            </p>
+
+            <!-- Sub-activity Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
+              <button onclick="state.stage1Tab='A'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'A' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity A</span>
+                  <span>${doneA}/4 ${doneA === 4 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Match the Formula</div>
+              </button>
+
+              <button onclick="state.stage1Tab='B'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'B' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity B</span>
+                  <span>${doneB}/5 ${doneB === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Name That Conditional</div>
+              </button>
+
+              <button onclick="state.stage1Tab='C'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'C' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity C</span>
+                  <span>${doneC}/5 ${doneC === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Find the Missing Word</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Sub-Activity Content -->
+          ${tab === 'A' ? renderStage1A() : tab === 'B' ? renderStage1B() : renderStage1C()}
+
+          <!-- Stage Navigation Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="navigateTo('hub')" class="btn-game bg-white border border-slate-300 text-slate-700 font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+              ← Back to Map
+            </button>
+            <div class="flex gap-3">
+              ${tab === 'A' ? `<button onclick="state.stage1Tab='B'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity B →</button>` : ''}
+              ${tab === 'B' ? `<button onclick="state.stage1Tab='C'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity C →</button>` : ''}
+              ${tab === 'C' ? `<button onclick="navigateTo('stage2')" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold px-6 py-2.5 rounded-xl text-sm">Proceed to Stage 2: Understand →</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage1A() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Select the correct grammatical formula for each conditional door. Look closely at the verb tenses in the <span class="clause-if">IF clause</span> and the <span class="clause-main">MAIN clause</span>. <em>(You get 1 penalized retry per question for half points!)</em>
+          </div>
+
+          ${STAGE1_DATA.activityA.map((item, idx) => {
+            const ans = state.s1aAnswers[item.id];
+            const tries = state.attempts[item.id] || 0;
+            const locked = ans?.correct || tries >= 2;
+            const orderedIndices = getShuffledOrder(item.id, item.options.map((_, i) => i));
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Door Lock #${idx + 1}</span>
+                  ${ans?.correct
+                    ? `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">🔓 Unlocked (+${tries === 1 ? 10 : 5} PTS)</span>`
+                    : (tries === 1 ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⚠ Final Retry (5 PTS)</span>' : tries >= 2 ? '<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">🔒 Locked (0 PTS)</span>' : '')}
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-slate-900">${item.prompt}</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${orderedIndices.map(optIdx => {
+                    const opt = item.options[optIdx];
+                    let btnStyle = 'border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (optIdx === item.correct && locked) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (optIdx === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        ${locked ? 'disabled' : ''}
+                        onclick="handleS1A('${item.id}', ${optIdx})"
+                        class="p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle} ${locked ? 'cursor-default opacity-90' : ''}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : (locked ? 'bg-rose-50 border border-rose-200 text-rose-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
+                    ${ans.correct
+                      ? `<strong>🎉 Spot on!</strong> You unlocked this formula.`
+                      : (locked
+                        ? `<strong>❌ Out of attempts!</strong> Correct formula: <em>${item.options[item.correct]}</em>. ${item.hint}`
+                        : `<strong>💡 Hint (1 penalized retry left for 5 PTS):</strong> ${item.hint} <em>Try selecting another formula!</em>`)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS1A(id, selectedIdx) {
+      if ((state.attempts[id] || 0) >= 2 || state.s1aAnswers[id]?.correct) return;
+      const item = STAGE1_DATA.activityA.find(x => x.id === id);
+      const isCorrect = selectedIdx === item.correct;
+      state.s1aAnswers[id] = { selected: selectedIdx, correct: isCorrect };
+      recordAttempt(id, isCorrect, 10, 'Formula matched!');
+      render();
+    }
+
+    function renderStage1B() {
+      const choices = ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'];
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Read each color-coded sentence carefully. Identify whether it is a <strong>Zero, First, Second, or Third Conditional</strong>.
+          </div>
+
+          ${STAGE1_DATA.activityB.map((item, idx) => {
+            const ans = state.s1bAnswers[item.id];
+            const tries = state.attempts[item.id] || 0;
+            const locked = ans?.correct || tries >= 2;
+            const orderedChoices = getShuffledOrder(item.id, choices);
+            const sentenceHtml = item.ifFirst
+              ? `<span class="clause-if">${item.ifClause}</span> <span class="clause-main">${item.mainClause}</span>`
+              : `<span class="clause-main">${item.mainClause}</span> <span class="clause-if">${item.ifClause}</span>`;
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Sentence #${idx + 1}</span>
+                  ${ans?.correct
+                    ? `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Correct (+${tries === 1 ? 10 : 5} PTS)</span>`
+                    : (tries === 1 ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⚠ Final Retry (5 PTS)</span>' : tries >= 2 ? '<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">🔒 Locked (0 PTS)</span>' : '')}
+                </div>
+
+                <div class="text-base sm:text-lg leading-relaxed p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                  “${sentenceHtml}”
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${orderedChoices.map(choice => {
+                    let btnStyle = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (choice === item.correct && locked) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (choice === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        ${locked ? 'disabled' : ''}
+                        onclick="handleS1B('${item.id}', '${choice}')"
+                        class="p-3 rounded-2xl border-2 text-center text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle} ${locked ? 'cursor-default opacity-90' : ''}"
+                      >
+                        ${choice}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : (locked ? 'bg-rose-50 border border-rose-200 text-rose-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
+                    ${ans.correct
+                      ? `<strong>🎉 Great job!</strong> ${item.explanation}`
+                      : (locked
+                        ? `<strong>❌ Out of attempts!</strong> Correct answer: <em>${item.correct}</em>. ${item.explanation}`
+                        : `<strong>🤔 Not quite! (1 penalized retry left for 5 PTS):</strong> Look at the verb tenses in the blue IF clause and yellow MAIN clause, then try again!`)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS1B(id, choice) {
+      if ((state.attempts[id] || 0) >= 2 || state.s1bAnswers[id]?.correct) return;
+      const item = STAGE1_DATA.activityB.find(x => x.id === id);
+      const isCorrect = choice === item.correct;
+      state.s1bAnswers[id] = { selected: choice, correct: isCorrect };
+      recordAttempt(id, isCorrect, 10, 'Conditional identified!');
+      render();
+    }
+
+    function renderStage1C() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Choose the missing verb or auxiliary word to complete each conditional sentence accurately.
+          </div>
+
+          ${STAGE1_DATA.activityC.map((item, idx) => {
+            const ans = state.s1cAnswers[item.id];
+            const tries = state.attempts[item.id] || 0;
+            const locked = ans?.correct || tries >= 2;
+            const orderedOptions = getShuffledOrder(item.id, item.options);
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 px-3 py-1 rounded-full">${item.door}</span>
+                  ${ans?.correct
+                    ? `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Solved (+${tries === 1 ? 10 : 5} PTS)</span>`
+                    : (tries === 1 ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⚠ Final Retry (5 PTS)</span>' : tries >= 2 ? '<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">🔒 Locked (0 PTS)</span>' : '')}
+                </div>
+
+                <p class="text-base sm:text-lg font-semibold text-slate-900 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  ${item.sentenceBefore}
+                  <span class="inline-block min-w-[90px] text-center px-3 py-0.5 mx-1 rounded-lg border-b-2 ${locked ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-extrabold' : 'bg-indigo-100 border-indigo-500 text-indigo-800 font-bold'}">
+                    ${locked ? item.correct : (ans ? ans.selected : '______')}
+                  </span>
+                  ${item.sentenceAfter}
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${orderedOptions.map(opt => {
+                    let btnStyle = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (opt === item.correct && locked) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (opt === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        ${locked ? 'disabled' : ''}
+                        onclick="handleS1C('${item.id}', '${opt}')"
+                        class="p-3 rounded-2xl border-2 text-center text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle} ${locked ? 'cursor-default opacity-90' : ''}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : (locked ? 'bg-rose-50 border border-rose-200 text-rose-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
+                    ${ans.correct
+                      ? `<strong>🎉 Excellent!</strong> ${item.explanation}`
+                      : (locked
+                        ? `<strong>❌ Out of attempts!</strong> Correct word: <em>${item.correct}</em>. ${item.explanation}`
+                        : `<strong>💡 Hint (1 penalized retry left for 5 PTS):</strong> Check the door label above (${item.door}) and remember our Golden Rules! Try another option.`)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS1C(id, opt) {
+      if ((state.attempts[id] || 0) >= 2 || state.s1cAnswers[id]?.correct) return;
+      const item = STAGE1_DATA.activityC.find(x => x.id === id);
+      const isCorrect = opt === item.correct;
+      state.s1cAnswers[id] = { selected: opt, correct: isCorrect };
+      recordAttempt(id, isCorrect, 10, 'Missing word found!');
+      render();
+    }
+
+    function renderStage1B() {
+      const choices = ['Zero Conditional', 'First Conditional', 'Second Conditional', 'Third Conditional'];
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Read each color-coded sentence carefully. Identify whether it is a <strong>Zero, First, Second, or Third Conditional</strong>.
+          </div>
+
+          ${STAGE1_DATA.activityB.map((item, idx) => {
+            const ans = state.s1bAnswers[item.id];
+            const sentenceHtml = item.ifFirst
+              ? `<span class="clause-if">${item.ifClause}</span> <span class="clause-main">${item.mainClause}</span>`
+              : `<span class="clause-main">${item.mainClause}</span> <span class="clause-if">${item.ifClause}</span>`;
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Sentence #${idx + 1}</span>
+                  ${ans?.correct ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Correct (+10 PTS)</span>' : ''}
+                </div>
+
+                <div class="text-base sm:text-lg leading-relaxed p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80">
+                  “${sentenceHtml}”
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${choices.map(choice => {
+                    let btnStyle = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (choice === item.correct && ans.correct) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (choice === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        onclick="handleS1B('${item.id}', '${choice}')"
+                        class="p-3 rounded-2xl border-2 text-center text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle}"
+                      >
+                        ${choice}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'}">
+                    ${ans.correct
+                      ? `<strong>🎉 Great job!</strong> ${item.explanation}`
+                      : `<strong>🤔 Not quite!</strong> Look at the verb tenses in the blue IF clause and yellow MAIN clause, then try again!`}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS1B(id, choice) {
+      const item = STAGE1_DATA.activityB.find(x => x.id === id);
+      const isCorrect = choice === item.correct;
+      state.s1bAnswers[id] = { selected: choice, correct: isCorrect };
+      if (isCorrect) {
+        awardPoints(id, 10, 'Conditional identified! +10 PTS');
+      }
+      render();
+    }
+
+    function renderStage1C() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Choose the missing verb or auxiliary word to complete each conditional sentence accurately.
+          </div>
+
+          ${STAGE1_DATA.activityC.map((item, idx) => {
+            const ans = state.s1cAnswers[item.id];
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-slate-100 text-slate-700 px-3 py-1 rounded-full">${item.door}</span>
+                  ${ans?.correct ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Solved (+10 PTS)</span>' : ''}
+                </div>
+
+                <p class="text-base sm:text-lg font-semibold text-slate-900 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  ${item.sentenceBefore}
+                  <span class="inline-block min-w-[90px] text-center px-3 py-0.5 mx-1 rounded-lg border-b-2 ${ans?.correct ? 'bg-emerald-100 border-emerald-600 text-emerald-900 font-extrabold' : 'bg-indigo-100 border-indigo-500 text-indigo-800 font-bold'}">
+                    ${ans?.correct ? item.correct : (ans ? ans.selected : '______')}
+                  </span>
+                  ${item.sentenceAfter}
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${item.options.map(opt => {
+                    let btnStyle = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (opt === item.correct && ans.correct) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (opt === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        onclick="handleS1C('${item.id}', '${opt}')"
+                        class="p-3 rounded-2xl border-2 text-center text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-amber-50 border border-amber-200 text-amber-900'}">
+                    ${ans.correct
+                      ? `<strong>🎉 Excellent!</strong> ${item.explanation}`
+                      : `<strong>💡 Hint:</strong> Check the door label above (${item.door}) and remember our Golden Rules! Try another option.`}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS1C(id, opt) {
+      const item = STAGE1_DATA.activityC.find(x => x.id === id);
+      const isCorrect = opt === item.correct;
+      state.s1cAnswers[id] = { selected: opt, correct: isCorrect };
+      if (isCorrect) {
+        awardPoints(id, 10, 'Missing word found! +10 PTS');
+      }
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW: STAGE 2 – UNDERSTAND
+    // -------------------------------------------------------------------------
+    function renderStage2() {
+      const tab = state.stage2Tab;
+      const doneA = Object.values(state.s2aAnswers).filter(x => x.correct).length;
+      const doneB = Object.keys(state.s2bMatched).length;
+      const doneC = Object.values(state.s2cAnswers).filter(x => x.solved).length;
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <!-- Stage Header -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Bloom's Level 2: Understand</span>
+              <span class="text-sm font-bold text-slate-500">Stage Progress: ${doneA + doneB + doneC} / 15</span>
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-900">🧭 Stage 2: Conditional Detective</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              <strong>Mission:</strong> Discover the meaning behind each conditional and choose the right structure for different times and contexts.
+            </p>
+
+            <!-- Sub-activity Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
+              <button onclick="state.stage2Tab='A'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'A' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity A</span>
+                  <span>${doneA}/5 ${doneA === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">What Does It Mean?</div>
+              </button>
+
+              <button onclick="state.stage2Tab='B'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'B' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity B</span>
+                  <span>${doneB}/5 ${doneB === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Match the Two Halves</div>
+              </button>
+
+              <button onclick="state.stage2Tab='C'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'C' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity C</span>
+                  <span>${doneC}/5 ${doneC === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Conditional Detective</div>
+              </button>
+            </div>
+          </div>
+
+          ${tab === 'A' ? renderStage2A() : tab === 'B' ? renderStage2B() : renderStage2C()}
+
+          <!-- Stage Navigation Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="navigateTo('stage1')" class="btn-game bg-white border border-slate-300 text-slate-700 font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+              ← Back to Stage 1
+            </button>
+            <div class="flex gap-3">
+              ${tab === 'A' ? `<button onclick="state.stage2Tab='B'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity B →</button>` : ''}
+              ${tab === 'B' ? `<button onclick="state.stage2Tab='C'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity C →</button>` : ''}
+              ${tab === 'C' ? `<button onclick="navigateTo('stage3')" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold px-6 py-2.5 rounded-xl text-sm">Proceed to Stage 3: Apply →</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage2A() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950 flex flex-wrap items-center justify-between gap-2">
+            <span><strong>Instructions:</strong> Read each real-life situation and choose the conditional that expresses its true meaning and time reference.</span>
+            <button onclick="toggleGrammarModal(true)" class="text-xs font-extrabold underline text-indigo-700 hover:text-indigo-900">Need a quick grammar review?</button>
+          </div>
+
+          ${STAGE2_DATA.activityA.map((item, idx) => {
+            const ans = state.s2aAnswers[item.id];
+            const tries = state.attempts[item.id] || 0;
+            const locked = ans?.correct || tries >= 2;
+            const orderedOptions = getShuffledOrder(item.id, item.options);
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Situation #${idx + 1}</span>
+                  ${ans?.correct
+                    ? `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Understood (+${tries === 1 ? 10 : 5} PTS)</span>`
+                    : (tries === 1 ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⚠ Final Retry (5 PTS)</span>' : tries >= 2 ? '<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">🔒 Locked (0 PTS)</span>' : '')}
+                </div>
+
+                <div class="flex items-start gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                  <span class="text-3xl">${item.contextIcon}</span>
+                  <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">${item.situation}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${orderedOptions.map(opt => {
+                    let btnStyle = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (opt.value === item.correct && locked) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (opt.value === ans.selected && !ans.correct) {
+                        btnStyle = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        ${locked ? 'disabled' : ''}
+                        onclick="handleS2A('${item.id}', '${opt.value}')"
+                        class="p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-indigo-400 ${btnStyle} ${locked ? 'cursor-default opacity-90' : ''}"
+                      >
+                        ${opt.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : (locked ? 'bg-rose-50 border border-rose-200 text-rose-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
+                    ${ans.correct
+                      ? `<strong>🎉 Why this works:</strong> ${item.explanation}`
+                      : (locked
+                        ? `<strong>❌ Out of attempts!</strong> Correct answer: <em>${item.correct} Conditional</em>. ${item.explanation}`
+                        : `<strong>🤔 Think about the time! (1 penalized retry left for 5 PTS):</strong> Is this a general fact, a real future plan, an imaginary present wish, or an unchangeable past event? Try again!`)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS2A(id, val) {
+      if ((state.attempts[id] || 0) >= 2 || state.s2aAnswers[id]?.correct) return;
+      const item = STAGE2_DATA.activityA.find(x => x.id === id);
+      const isCorrect = val === item.correct;
+      state.s2aAnswers[id] = { selected: val, correct: isCorrect };
+      recordAttempt(id, isCorrect, 10, 'Meaning mastered!');
+      render();
+    }
+
+    function renderStage2B() {
+      // Randomized order for right-hand MAIN clauses once per session
+      const rightOrder = getShuffledOrder('s2b_right', STAGE2_DATA.activityB);
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Tap an <span class="clause-if">IF clause</span> on the left, then tap its matching <span class="clause-main">MAIN clause</span> on the right so both grammar and meaning fit together!
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Left Column: IF Clauses -->
+              <div class="space-y-3">
+                <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-blue-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-blue-500"></span> 1. Choose an IF Clause (Condition)
+                </h3>
+                ${STAGE2_DATA.activityB.map(pair => {
+                  const isMatched = !!state.s2bMatched[pair.id];
+                  const isSelected = state.s2bSelectedIf === pair.id;
+                  let style = 'border-blue-200 bg-blue-50/40 hover:bg-blue-100/70 text-slate-900';
+                  if (isMatched) style = 'border-emerald-400 bg-emerald-50 text-emerald-900 opacity-75 cursor-default';
+                  else if (isSelected) style = 'border-indigo-600 bg-indigo-100 text-indigo-950 ring-2 ring-indigo-300 scale-[1.01]';
+
+                  return `
+                    <button
+                      ${isMatched ? 'disabled' : ''}
+                      onclick="selectS2BIf('${pair.id}')"
+                      class="w-full p-4 rounded-2xl border-2 text-left text-sm font-bold transition-all flex items-center justify-between gap-2 ${style}"
+                    >
+                      <span>${pair.ifHalf}</span>
+                      ${isMatched ? '<span class="text-emerald-600 font-extrabold">✔</span>' : isSelected ? '<span class="text-xs bg-indigo-600 text-white px-2 py-0.5 rounded-full">Selected</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Right Column: MAIN Clauses -->
+              <div class="space-y-3">
+                <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-amber-800 flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-amber-500"></span> 2. Match the MAIN Clause (Result)
+                </h3>
+                ${rightOrder.map(pair => {
+                  const isMatched = !!state.s2bMatched[pair.id];
+                  const isWrong = state.s2bWrongFlash === pair.id;
+                  let style = 'border-amber-200 bg-amber-50/40 hover:bg-amber-100/70 text-slate-900';
+                  if (isMatched) style = 'border-emerald-400 bg-emerald-50 text-emerald-900 opacity-75 cursor-default';
+                  else if (isWrong) style = 'border-rose-500 bg-rose-100 text-rose-950';
+
+                  return `
+                    <button
+                      ${isMatched ? 'disabled' : ''}
+                      onclick="selectS2BMain('${pair.id}')"
+                      class="w-full p-4 rounded-2xl border-2 text-left text-sm font-bold transition-all flex items-center justify-between gap-2 ${style}"
+                    >
+                      <span>${pair.mainHalf}</span>
+                      ${isMatched ? '<span class="text-emerald-600 font-extrabold">✔</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Matched Explanations Log -->
+            ${Object.keys(state.s2bMatched).length > 0 ? `
+              <div class="mt-6 pt-5 border-t border-slate-200 space-y-2.5">
+                <h4 class="font-display font-extrabold text-sm text-emerald-800">✅ Connected Sentences:</h4>
+                ${STAGE2_DATA.activityB.filter(p => state.s2bMatched[p.id]).map(p => `
+                  <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs sm:text-sm">
+                    <div class="font-bold text-slate-900">
+                      <span class="clause-if">${p.ifHalf}</span> <span class="clause-main">${p.mainHalf}</span>
+                    </div>
+                    <div class="text-emerald-800 mt-1"><strong>${p.door}:</strong> ${p.explanation}</div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectS2BIf(pairId) {
+      state.s2bSelectedIf = pairId;
+      state.s2bWrongFlash = null;
+      render();
+    }
+
+    function selectS2BMain(mainPairId) {
+      if (!state.s2bSelectedIf) {
+        showToast('First tap an IF clause on the left!', '👈');
+        return;
+      }
+      if (state.s2bSelectedIf === mainPairId) {
+        state.s2bMatched[mainPairId] = true;
+        state.s2bSelectedIf = null;
+        state.s2bWrongFlash = null;
+        awardPoints(`s2b_${mainPairId}`, 10, 'Perfect clause match! +10 PTS');
+      } else {
+        state.s2bWrongFlash = mainPairId;
+        showToast('Check the verb tenses—those two halves don\'t match!', '🔍');
+      }
+      render();
+    }
+
+    function renderStage2C() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+            <strong>Instructions:</strong> Put on your detective hat! For each case, identify <strong>(1)</strong> which conditional is used and <strong>(2)</strong> what it means and which verb clues prove it.
+          </div>
+
+          ${STAGE2_DATA.activityC.map((item, idx) => {
+            const ans = state.s2cAnswers[item.id] || {};
+            const orderedQ1 = getShuffledOrder(`${item.id}_q1`, item.q1Options);
+            const orderedQ2 = getShuffledOrder(`${item.id}_q2`, item.q2Options);
+            const sentenceHtml = item.ifFirst
+              ? `<span class="clause-if">${item.sentenceIf}</span> <span class="clause-main">${item.sentenceMain}</span>`
+              : `<span class="clause-main">${item.sentenceMain}</span> <span class="clause-if">${item.sentenceIf}</span>`;
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">🕵️ Case File #${idx + 1}</span>
+                  ${ans.solved ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Case Solved (+10 PTS)</span>' : ''}
+                </div>
+
+                <div class="text-base sm:text-lg p-4 bg-slate-50 rounded-2xl border border-slate-200 leading-relaxed">
+                  “${sentenceHtml}”
+                </div>
+
+                <!-- Question 1 -->
+                <div class="space-y-2">
+                  <label class="block text-xs sm:text-sm font-extrabold text-slate-800">Step 1: ${item.q1}</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    ${orderedQ1.map(opt => {
+                      let style = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+                      if (ans.q1 === opt) {
+                        style = opt === item.q1Correct
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
+                          : 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                      return `
+                        <button onclick="handleS2C('${item.id}', 'q1', '${escapeAttr(opt)}')" class="p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition-all ${style}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="space-y-2 pt-1">
+                  <label class="block text-xs sm:text-sm font-extrabold text-slate-800">Step 2: ${item.q2}</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${orderedQ2.map(opt => {
+                      let style = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800';
+                      if (ans.q2 === opt) {
+                        style = opt === item.q2Correct
+                          ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
+                          : 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                      return `
+                        <button onclick="handleS2C('${item.id}', 'q2', '${escapeAttr(opt)}')" class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition-all ${style}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                ${ans.solved ? `
+                  <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900">
+                    <strong>🎉 Detective Summary:</strong> ${item.explanation}
+                  </div>
+                ` : (ans.q1 || ans.q2) ? `
+                  <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                    Make sure both Step 1 and Step 2 are green to solve this case!
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS2C(id, step, val) {
+      const item = STAGE2_DATA.activityC.find(x => x.id === id);
+      if (!state.s2cAnswers[id]) state.s2cAnswers[id] = {};
+      state.s2cAnswers[id][step] = val;
+
+      const isSolved = state.s2cAnswers[id].q1 === item.q1Correct && state.s2cAnswers[id].q2 === item.q2Correct;
+      state.s2cAnswers[id].solved = isSolved;
+
+      if (isSolved) {
+        awardPoints(id, 10, 'Case solved, Detective! +10 PTS');
+      }
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW: STAGE 3 – APPLY
+    // -------------------------------------------------------------------------
+    function renderStage3() {
+      const tab = state.stage3Tab;
+      const doneA = Object.values(state.s3aAnswers).filter(x => x.correct).length;
+      const doneB = Object.values(state.s3bSolved).filter(Boolean).length;
+      const doneC = Object.values(state.s3cFeedback).filter(x => x.valid).length;
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <!-- Stage Header -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Bloom's Level 3: Apply</span>
+              <span class="text-sm font-bold text-slate-500">Stage Progress: ${doneA + doneB + doneC} / 13</span>
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-900">🛠️ Stage 3: Real-Life Missions</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              <strong>Mission:</strong> Move from guided completion to building and writing your own conditional sentences in meaningful situations.
+            </p>
+
+            <!-- Sub-activity Tabs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
+              <button onclick="state.stage3Tab='A'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'A' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity A • Guided</span>
+                  <span>${doneA}/5 ${doneA === 5 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Complete the Situation</div>
+              </button>
+
+              <button onclick="state.stage3Tab='B'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'B' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity B • Construction</span>
+                  <span>${doneB}/4 ${doneB === 4 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Build Your Own Sentence</div>
+              </button>
+
+              <button onclick="state.stage3Tab='C'; render();" class="p-3 rounded-2xl border-2 text-left transition-all ${tab === 'C' ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase text-indigo-700">
+                  <span>Activity C • Production</span>
+                  <span>${doneC}/4 ${doneC === 4 ? '✅' : ''}</span>
+                </div>
+                <div class="font-display font-bold text-slate-900 text-sm mt-0.5">Real-Life Mission Challenges</div>
+              </button>
+            </div>
+          </div>
+
+          ${tab === 'A' ? renderStage3A() : tab === 'B' ? renderStage3B() : renderStage3C()}
+
+          <!-- Stage Navigation Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="navigateTo('stage2')" class="btn-game bg-white border border-slate-300 text-slate-700 font-display font-bold px-5 py-2.5 rounded-xl text-sm">
+              ← Back to Stage 2
+            </button>
+            <div class="flex gap-3">
+              ${tab === 'A' ? `<button onclick="state.stage3Tab='B'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity B →</button>` : ''}
+              ${tab === 'B' ? `<button onclick="state.stage3Tab='C'; render(); window.scrollTo({top:0,behavior:'smooth'});" class="btn-game bg-indigo-600 text-white font-display font-bold px-6 py-2.5 rounded-xl text-sm">Next: Activity C →</button>` : ''}
+              ${tab === 'C' ? `<button onclick="navigateTo('final')" class="btn-game bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-extrabold px-6 py-2.5 rounded-xl text-sm">🏆 Enter Final Challenge →</button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage3A() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-sm text-purple-950">
+            <strong>Instructions:</strong> Read the context and use the verb cue in parentheses to choose the best ending for each conditional sentence.
+          </div>
+
+          ${STAGE3_DATA.activityA.map((item, idx) => {
+            const ans = state.s3aAnswers[item.id];
+            const tries = state.attempts[item.id] || 0;
+            const locked = ans?.correct || tries >= 2;
+            const orderedOptions = getShuffledOrder(item.id, item.options);
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-800 px-3 py-1 rounded-full">${item.door}</span>
+                  ${ans?.correct
+                    ? `<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Completed (+${tries === 1 ? 10 : 5} PTS)</span>`
+                    : (tries === 1 ? '<span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⚠ Final Retry (5 PTS)</span>' : tries >= 2 ? '<span class="text-xs font-extrabold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">🔒 Locked (0 PTS)</span>' : '')}
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-500 font-semibold">${item.context}</p>
+
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-base sm:text-lg font-bold text-slate-900">
+                  <span class="clause-if">${item.promptBefore}</span>
+                  <span class="ml-1 text-indigo-700 underline decoration-dashed underline-offset-4">
+                    ${locked ? item.correct : `______ ${item.verbCue}`}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${orderedOptions.map(opt => {
+                    let style = 'border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+                    if (ans) {
+                      if (opt === item.correct && locked) {
+                        style = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold ring-2 ring-emerald-200';
+                      } else if (opt === ans.selected && !ans.correct) {
+                        style = 'border-rose-400 bg-rose-50 text-rose-900';
+                      }
+                    }
+                    return `
+                      <button
+                        ${locked ? 'disabled' : ''}
+                        onclick="handleS3A('${item.id}', '${escapeAttr(opt)}')"
+                        class="p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all ${style} ${locked ? 'cursor-default opacity-90' : ''}"
+                      >
+                        ${opt}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${ans ? `
+                  <div class="p-3.5 rounded-2xl text-xs sm:text-sm ${ans.correct ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : (locked ? 'bg-rose-50 border border-rose-200 text-rose-900' : 'bg-amber-50 border border-amber-200 text-amber-900')}">
+                    ${ans.correct
+                      ? `<strong>🎉 Well done!</strong> ${item.explanation}`
+                      : (locked
+                        ? `<strong>❌ Out of attempts!</strong> Correct ending: <em>${item.correct}</em>. ${item.explanation}`
+                        : `<strong>💡 Hint (1 penalized retry left for 5 PTS):</strong> Look at the tense in the blue IF clause to decide which verb form belongs in the result! Try again.`)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function handleS3A(id, opt) {
+      if ((state.attempts[id] || 0) >= 2 || state.s3aAnswers[id]?.correct) return;
+      const item = STAGE3_DATA.activityA.find(x => x.id === id);
+      const isCorrect = opt === item.correct;
+      state.s3aAnswers[id] = { selected: opt, correct: isCorrect };
+      recordAttempt(id, isCorrect, 10, 'Situation completed!');
+      render();
+    }
+
+    function renderStage3B() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-sm text-purple-950">
+            <strong>Instructions:</strong> Tap the word tiles in the correct order to build a complete conditional sentence. Tap a placed word to remove it, or click <strong>Swap Clause Order</strong> to see how the IF clause can go first or second!
+          </div>
+
+          ${STAGE3_DATA.activityB.map((item, idx) => {
+            const builtIndices = state.s3bBuilt[item.id] || [];
+            const isSolved = !!state.s3bSolved[item.id];
+            const constructedText = builtIndices.map(i => item.tiles[i]).join(' ');
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">${item.door}</span>
+                  ${isSolved ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Built! (+15 PTS)</span>' : ''}
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-slate-800">🎯 Situation: ${item.situation}</p>
+
+                <!-- Sentence Construction Dropzone -->
+                <div class="min-h-[64px] p-3.5 rounded-2xl border-2 border-dashed ${isSolved ? 'border-emerald-400 bg-emerald-50/70' : 'border-indigo-300 bg-slate-50'} flex flex-wrap items-center gap-2">
+                  ${builtIndices.length === 0
+                    ? '<span class="text-xs sm:text-sm text-slate-400 font-medium">Tap words below to build your sentence here...</span>'
+                    : builtIndices.map((tileIdx, pos) => `
+                        <button
+                          ${isSolved ? 'disabled' : ''}
+                          onclick="removeS3BTile('${item.id}', ${pos})"
+                          class="px-3 py-1.5 rounded-xl font-display font-bold text-sm shadow-xs border transition-transform hover:scale-105 ${isSolved ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-indigo-600 text-white border-indigo-700'}"
+                        >
+                          ${item.tiles[tileIdx]}
+                        </button>
+                      `).join('')
+                  }
+                </div>
+
+                <!-- Available Word Bank Tiles (shuffled deterministically for display) -->
+                ${!isSolved ? `
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${getShuffledTileIndices(item.tiles.length, idx).map(tileIdx => {
+                      const used = builtIndices.includes(tileIdx);
+                      return `
+                        <button
+                          ${used ? 'disabled' : ''}
+                          onclick="addS3BTile('${item.id}', ${tileIdx})"
+                          class="px-3.5 py-2 rounded-xl border-2 font-display font-bold text-sm transition-all ${used ? 'opacity-30 border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed' : 'border-slate-300 bg-white hover:border-indigo-400 hover:bg-indigo-50 text-slate-800 shadow-2xs'}"
+                        >
+                          ${item.tiles[tileIdx]}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                    <button onclick="checkS3BSentence('${item.id}')" class="btn-game bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl">
+                      ✔ Check Sentence
+                    </button>
+                    <button onclick="clearS3BTiles('${item.id}')" class="btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl">
+                      ↺ Clear
+                    </button>
+                    <button onclick="autoFillAltOrder('${item.id}')" class="text-xs font-bold text-indigo-600 hover:underline ml-auto">
+                      Show Main-Clause-First Example
+                    </button>
+                  </div>
+                ` : `
+                  <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900 space-y-1">
+                    <div><strong>🎉 Awesome construction!</strong> Both clause orders are grammatically valid:</div>
+                    <div class="text-slate-700">• <strong>IF-clause first:</strong> ${item.validSentences[0]}</div>
+                    <div class="text-slate-700">• <strong>MAIN-clause first:</strong> ${item.validSentences[1]}</div>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function getShuffledTileIndices(len, seed) {
+      const arr = Array.from({ length: len }, (_, i) => i);
+      // Simple deterministic swap so tiles aren't already in order
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = (i * 3 + seed + 1) % (i + 1);
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function addS3BTile(id, tileIdx) {
+      if (!state.s3bBuilt[id].includes(tileIdx)) {
+        state.s3bBuilt[id].push(tileIdx);
+        render();
+      }
+    }
+
+    function removeS3BTile(id, pos) {
+      state.s3bBuilt[id].splice(pos, 1);
+      render();
+    }
+
+    function clearS3BTiles(id) {
+      state.s3bBuilt[id] = [];
+      render();
+    }
+
+    function autoFillAltOrder(id) {
+      const item = STAGE3_DATA.activityB.find(x => x.id === id);
+      showToast(`Alternative order: "${item.validSentences[1]}"`, '🔄');
+    }
+
+    function checkS3BSentence(id) {
+      const item = STAGE3_DATA.activityB.find(x => x.id === id);
+      const builtIndices = state.s3bBuilt[id];
+      if (builtIndices.length < item.tiles.length) {
+        showToast('Use all the word tiles to complete the sentence!', '🧩');
+        return;
+      }
+      const sentence = builtIndices.map(i => item.tiles[i]).join(' ');
+      if (item.validSentences.includes(sentence)) {
+        state.s3bSolved[id] = true;
+        awardPoints(id, 15, 'Sentence built accurately! +15 PTS');
+      } else {
+        showToast(item.altTilesHint, '💡');
+      }
+      render();
+    }
+
+    function renderStage3C() {
+      return `
+        <div class="space-y-4">
+          <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-sm text-purple-950">
+            <strong>Instructions:</strong> Now it's your turn to communicate your own ideas! Write a complete conditional sentence for each real-life mission. Use the starter or word bank if you need inspiration.
+          </div>
+
+          ${STAGE3_DATA.activityC.map((item, idx) => {
+            const fb = state.s3cFeedback[item.id];
+            const currentVal = state.s3cInputs[item.id] || '';
+            const badgeStyles = {
+              emerald: 'bg-emerald-100 text-emerald-900',
+              blue: 'bg-blue-100 text-blue-900',
+              purple: 'bg-purple-100 text-purple-900',
+              amber: 'bg-amber-100 text-amber-900'
+            };
+
+            return `
+              <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full ${badgeStyles[item.badgeColor]}">${item.icon} Mission #${idx + 1}: ${item.door}</span>
+                  ${fb?.valid ? '<span class="text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">✔ Mission Accomplished (+15 PTS)</span>' : ''}
+                </div>
+
+                <h3 class="font-display font-extrabold text-lg text-slate-900">${item.question}</h3>
+
+                <!-- Helpful Idea Chips -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-bold text-slate-500">Idea Bank:</span>
+                  ${item.wordBank.map(phrase => `
+                    <button
+                      type="button"
+                      onclick="appendIdeaPhrase('${item.id}', '${escapeAttr(phrase)}')"
+                      class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-900 font-semibold border border-slate-200 transition-colors"
+                    >
+                      + ${phrase}
+                    </button>
+                  `).join('')}
+                </div>
+
+                <!-- Text Input Area -->
+                <div class="space-y-2">
+                  <textarea
+                    rows="2"
+                    oninput="state.s3cInputs['${item.id}'] = this.value"
+                    placeholder="Example starter: ${item.starter}"
+                    class="w-full p-3.5 rounded-2xl border-2 border-slate-300 focus:border-indigo-500 focus:outline-none text-sm sm:text-base font-medium text-slate-900 bg-slate-50/50"
+                  >${escapeHtml(currentVal)}</textarea>
+
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onclick="evaluateWritingMission('${item.id}')"
+                      class="btn-game bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl"
+                    >
+                      ✨ Check My Sentence
+                    </button>
+                    <button
+                      type="button"
+                      onclick="insertStarter('${item.id}')"
+                      class="btn-game bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl"
+                    >
+                      Use Sentence Starter
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Intelligent Pedagogical Feedback -->
+                ${fb ? `
+                  <div class="p-4 rounded-2xl text-xs sm:text-sm space-y-2 ${fb.valid ? 'bg-emerald-50 border border-emerald-200 text-emerald-950' : 'bg-amber-50 border border-amber-200 text-amber-950'}">
+                    <div class="font-bold">${fb.headline}</div>
+                    <p>${fb.message}</p>
+                    <div class="pt-1.5 border-t ${fb.valid ? 'border-emerald-200' : 'border-amber-200'} text-slate-700">
+                      <strong>Model Answer:</strong> <em>"${item.modelAnswer}"</em>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function insertStarter(id) {
+      const item = STAGE3_DATA.activityC.find(x => x.id === id);
+      state.s3cInputs[id] = item.starter.replace('...', '');
+      render();
+    }
+
+    function appendIdeaPhrase(id, phrase) {
+      const item = STAGE3_DATA.activityC.find(x => x.id === id);
+      let current = (state.s3cInputs[id] || '').trim();
+      if (!current) {
+        current = item.starter.replace('...', '').trim();
+      }
+      state.s3cInputs[id] = `${current} ${phrase}.`;
+      render();
+    }
+
+    function evaluateWritingMission(id) {
+      const item = STAGE3_DATA.activityC.find(x => x.id === id);
+      const raw = (state.s3cInputs[id] || '').trim();
+      const lower = raw.toLowerCase();
+
+      if (raw.length < 12) {
+        state.s3cFeedback[id] = {
+          valid: false,
+          headline: '✏️ Too short!',
+          message: 'Please write a complete sentence with both an IF clause (condition) and a MAIN clause (result).'
+        };
+        render();
+        return;
+      }
+
+      if (!/\bif\b/.test(lower)) {
+        state.s3cFeedback[id] = {
+          valid: false,
+          headline: '🔍 Missing "if"!',
+          message: 'Remember to include the word "if" to connect your condition and your result.'
+        };
+        render();
+        return;
+      }
+
+      // Check conditional-specific grammar markers
+      let valid = false;
+      let headline = '';
+      let message = '';
+
+      if (item.type === 'zero') {
+        if (/\b(will|would)\b/.test(lower)) {
+          headline = '⚠️ Check your verb tense for Zero Conditional!';
+          message = 'For general facts (Zero Conditional), use Present Simple in both clauses instead of "will" or "would".';
+        } else {
+          valid = true;
+          headline = '🎉 Great Zero Conditional sentence!';
+          message = 'You used Present Simple structures to express a general scientific truth clearly.';
+        }
+      } else if (item.type === 'first') {
+        if (/\b(will|'ll)\b/.test(lower)) {
+          valid = true;
+          headline = '🎉 Great First Conditional sentence!';
+          message = 'You used "if" + Present Simple with "will + base verb" to describe a real weekend plan.';
+        } else {
+          headline = '💡 Remember "will" for future results!';
+          message = 'In the First Conditional, include "will + base verb" in your main clause (e.g., "...I will watch a movie").';
+        }
+      } else if (item.type === 'second') {
+        if (/\b(would|'d)\b/.test(lower)) {
+          valid = true;
+          headline = '🎉 Awesome Second Conditional sentence!';
+          message = 'You used "would + base verb" to express an imaginary dream accurately.';
+        } else {
+          headline = '💡 Remember "would" for imaginary situations!';
+          message = 'In the Second Conditional, use Past Simple after "if" and "would + base verb" in the main clause.';
+        }
+      } else if (item.type === 'third') {
+        if (/\b(would have|wouldn't have|'d have)\b/.test(lower) && /\bhad\b/.test(lower)) {
+          valid = true;
+          headline = '🎉 Superb Third Conditional sentence!';
+          message = 'You combined Past Perfect ("had...") with "would have + past participle" to imagine an alternative past!';
+        } else {
+          headline = '💡 Check your Third Conditional structure!';
+          message = 'Use "If + had + past participle" and "would have + past participle" (e.g., "If I had missed..., I would have talked...").';
+        }
+      }
+
+      state.s3cFeedback[id] = { valid, headline, message };
+      if (valid) {
+        awardPoints(id, 15, 'Creative sentence approved! +15 PTS');
+      }
+      render();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW: FINAL CHALLENGE – THE CONDITIONAL MASTER (8 MIXED QUESTIONS + REPORT)
+    // -------------------------------------------------------------------------
+    function renderFinalChallenge() {
+      const answeredCount = Object.keys(state.finalAnswers).length;
+
+      if (state.finalSubmitted) {
+        return renderFinalReport();
+      }
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <!-- Header -->
+          <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-6 sm:p-8 text-slate-950 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-white/80 text-amber-950 px-3 py-1 rounded-full">Final Mastery Test</span>
+              <span class="text-sm font-extrabold bg-slate-900 text-white px-3 py-1 rounded-full">${answeredCount} / 8 Answered</span>
+            </div>
+            <h1 class="font-display font-black text-2xl sm:text-4xl">🏆 Final Challenge: The Conditional Master</h1>
+            <p class="text-sm sm:text-base font-semibold text-amber-950/90 mt-2 max-w-2xl">
+              Prove your mastery across all four doors! Answer these 8 mixed questions (2 per conditional) to unlock your personalized diagnostic report and certificate.
+            </p>
+          </div>
+
+          <!-- 8 Mixed Questions -->
+          <div class="space-y-4">
+            ${FINAL_QUIZ_DATA.map((q, idx) => {
+              const selected = state.finalAnswers[q.id];
+              const orderedOptions = getShuffledOrder(q.id, q.options);
+              return `
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+                      Question ${idx + 1} of 8 • ${q.format}
+                    </span>
+                    ${selected ? '<span class="text-xs font-bold text-emerald-600">✔ Selected</span>' : ''}
+                  </div>
+
+                  <p class="font-display font-extrabold text-base sm:text-lg text-slate-900 leading-relaxed">${q.prompt}</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${orderedOptions.map(opt => {
+                      const isPicked = selected === opt;
+                      return `
+                        <button
+                          onclick="selectFinalAnswer('${q.id}', '${escapeAttr(opt)}')"
+                          class="p-3.5 rounded-2xl border-2 text-left text-xs sm:text-sm font-bold transition-all ${isPicked ? 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-200' : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-800'}"
+                        >
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Submit Button -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-600">
+              ${answeredCount < 8
+                ? `Please answer all 8 questions before submitting (<strong>${8 - answeredCount} remaining</strong>).`
+                : '<strong>All 8 questions answered!</strong> Ready to see your Conditional Master report?'}
+            </div>
+            <button
+              onclick="submitFinalChallenge()"
+              class="btn-game w-full sm:w-auto px-8 py-3.5 rounded-2xl font-display font-extrabold text-base ${answeredCount === 8 ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}"
+            >
+              🎓 Submit & View Certificate
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectFinalAnswer(qId, opt) {
+      state.finalAnswers[qId] = opt;
+      render();
+    }
+
+    function submitFinalChallenge() {
+      if (Object.keys(state.finalAnswers).length < 8) {
+        showToast('Please answer all 8 questions first!', '📝');
+        return;
+      }
+
+      // Award points for correct final questions
+      FINAL_QUIZ_DATA.forEach(q => {
+        if (state.finalAnswers[q.id] === q.correct) {
+          awardPoints(q.id, 15);
+        } else {
+          // Mark attempted in completedItems for progress tracking
+          state.completedItems.add(q.id);
+        }
+      });
+
+      state.finalSubmitted = true;
+      updateHUD();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retakeFinalChallenge() {
+      state.finalAnswers = {};
+      state.finalSubmitted = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderFinalReport() {
+      // Calculate overall & per-conditional accuracy
+      let correctTotal = 0;
+      const breakdown = {
+        zero: { name: 'Door 0: Zero Conditional', correct: 0, total: 2, color: 'emerald' },
+        first: { name: 'Door 1: First Conditional', correct: 0, total: 2, color: 'blue' },
+        second: { name: 'Door 2: Second Conditional', correct: 0, total: 2, color: 'purple' },
+        third: { name: 'Door 3: Third Conditional', correct: 0, total: 2, color: 'amber' }
+      };
+
+      FINAL_QUIZ_DATA.forEach(q => {
+        const isCorrect = state.finalAnswers[q.id] === q.correct;
+        if (isCorrect) {
+          correctTotal++;
+          breakdown[q.conditional].correct++;
+        }
+      });
+
+      const percentage = Math.round((correctTotal / 8) * 100);
+
+      // Performance Categories as specified:
+      // Excellent: 90–100% | Good progress: 70–89% | Keep practicing: Below 70%
+      let categoryTitle = '';
+      let categoryBadge = '';
+      let categoryDesc = '';
+      if (percentage >= 90) {
+        categoryTitle = 'Excellent! (90–100%)';
+        categoryBadge = 'bg-emerald-100 text-emerald-900 border-emerald-300';
+        categoryDesc = 'Outstanding mastery! You can accurately recognize, understand, and apply all four English conditionals.';
+      } else if (percentage >= 70) {
+        categoryTitle = 'Good Progress! (70–89%)';
+        categoryBadge = 'bg-blue-100 text-blue-900 border-blue-300';
+        categoryDesc = 'Great work! You have a solid understanding of conditionals and are very close to complete mastery.';
+      } else {
+        categoryTitle = 'Keep Practicing! (Below 70%)';
+        categoryBadge = 'bg-amber-100 text-amber-900 border-amber-300';
+        categoryDesc = 'Nice effort! Every mistake is a stepping stone. Review the grammar guide and try the stages again.';
+      }
+
+      // Identify strengths & areas to review
+      const strengths = Object.values(breakdown).filter(b => b.correct === 2).map(b => b.name);
+      const toReview = Object.values(breakdown).filter(b => b.correct < 2).map(b => b.name);
+
+      let personalizedMsg = '';
+      if (strengths.length === 4) {
+        personalizedMsg = `Incredible job, ${escapeHtml(getFullDisplayName())}! You scored 100% across all four doors. You are officially a Conditional Master!`;
+      } else if (strengths.length > 0 && toReview.length > 0) {
+        personalizedMsg = `Your biggest strengths are <strong>${strengths.join(', ')}</strong>. To reach 100% mastery, spend a few minutes reviewing <strong>${toReview.join(' and ')}</strong> in the Grammar Guide!`;
+      } else {
+        personalizedMsg = `Focus on reviewing the verb tenses for <strong>${toReview.join(', ')}</strong> in the Grammar Guide, then retake the Final Challenge to boost your score!`;
+      }
+
+      const todayStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+      return `
+        <div class="space-y-8 animate-pop">
+          <!-- ACHIEVEMENT CERTIFICATE -->
+          <div id="certificate-area" class="bg-white rounded-3xl p-6 sm:p-10 border-4 border-amber-400 shadow-xl relative overflow-hidden text-center space-y-5">
+            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-emerald-500 via-indigo-500 to-amber-500"></div>
+
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 border-4 border-amber-300 text-4xl shadow-inner mx-auto">
+              🏆
+            </div>
+
+            <div class="space-y-1">
+              <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-700">Certificate of Achievement</p>
+              <h1 class="font-display font-black text-3xl sm:text-4xl text-slate-900">The Conditional Master</h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600">This certifies that</p>
+            <div class="font-display font-black text-2xl sm:text-3xl text-indigo-700 border-b-2 border-slate-200 inline-block px-8 pb-1">
+              ${escapeHtml(getFullDisplayName())}
+            </div>
+            ${state.playerEmail ? `<p class="text-xs font-semibold text-slate-500">${escapeHtml(state.playerEmail)}</p>` : ''}
+
+            <p class="text-sm sm:text-base text-slate-600 max-w-xl mx-auto">
+              has completed <strong>The Conditional Quest: Four Doors to Mastery</strong> (CEFR A2+) across Remember, Understand, and Apply challenges.
+            </p>
+
+            <!-- Score & Category Pill -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3">
+                <div class="text-xs font-bold uppercase text-slate-400">Final Challenge Score</div>
+                <div class="font-display font-black text-2xl text-slate-900">${correctTotal} / 8 (${percentage}%)</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-3">
+                <div class="text-xs font-bold uppercase text-slate-400">Total Quest Points</div>
+                <div class="font-display font-black text-2xl text-amber-600">⭐ ${state.points} PTS</div>
+              </div>
+              <div class="border-2 rounded-2xl px-5 py-3 ${categoryBadge}">
+                <div class="text-xs font-bold uppercase opacity-75">Performance Level</div>
+                <div class="font-display font-black text-lg">${categoryTitle}</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-400 pt-2">Awarded on ${todayStr}</p>
+          </div>
+
+          <!-- PERFORMANCE BREAKDOWN BY CONDITIONAL -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-5">
+            <h2 class="font-display font-extrabold text-xl text-slate-900">📊 Diagnostic Performance Report</h2>
+
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-sm text-indigo-950 leading-relaxed">
+              <p class="font-bold mb-1">${categoryDesc}</p>
+              <p>${personalizedMsg}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${Object.values(breakdown).map(b => {
+                const pct = Math.round((b.correct / b.total) * 100);
+                return `
+                  <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2">
+                    <div class="flex items-center justify-between font-display font-bold text-sm text-slate-900">
+                      <span>${b.name}</span>
+                      <span>${b.correct}/${b.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : pct === 50 ? 'bg-amber-500' : 'bg-rose-500'}" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Question-by-Question Review -->
+            <div class="space-y-3 pt-2">
+              <h3 class="font-display font-extrabold text-base text-slate-800">Detailed Answer Review</h3>
+              ${FINAL_QUIZ_DATA.map((q, idx) => {
+                const userAns = state.finalAnswers[q.id];
+                const isRight = userAns === q.correct;
+                return `
+                  <div class="p-4 rounded-2xl border ${isRight ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'} text-xs sm:text-sm space-y-1">
+                    <div class="flex items-center justify-between font-bold">
+                      <span>Q${idx + 1} (${q.conditionalLabel}): ${q.prompt}</span>
+                      <span class="${isRight ? 'text-emerald-700' : 'text-rose-700'} shrink-0 ml-2">${isRight ? '✔ Correct' : '✘ Review'}</span>
+                    </div>
+                    <div class="text-slate-700">
+                      Your answer: <strong>${escapeHtml(userAns)}</strong>
+                      ${!isRight ? ` • Correct answer: <strong class="text-emerald-800">${escapeHtml(q.correct)}</strong>` : ''}
+                    </div>
+                    <div class="text-slate-600 italic">${q.explanation}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+            <button onclick="window.print()" class="btn-game bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-3 rounded-2xl text-sm">
+              🖨️ Print / Save Certificate
+            </button>
+            <button onclick="retakeFinalChallenge()" class="btn-game bg-amber-500 hover:bg-amber-600 text-slate-950 font-display font-bold px-6 py-3 rounded-2xl text-sm">
+              🔄 Retake Final Challenge
+            </button>
+            <button onclick="navigateTo('hub')" class="btn-game bg-white border border-slate-300 text-slate-700 font-display font-bold px-6 py-3 rounded-2xl text-sm">
+              🏰 Return to Quest Map
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. SECURITY / ESCAPING UTILITIES & INITIALIZATION
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHUD();
+      render();
+    });
+  </script>
+</body>
+</html>
